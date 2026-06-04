@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="GestionHotel.Datos/GestionHotel.Datos.csproj" />
+  <Project Path="GestionHotel.Entidades/GestionHotel.Entidades.csproj" />
+  <Project Path="GestionHotel.Negocio/GestionHotel.Negocio.csproj" />
+  <Project Path="GestionHotel.UI.MVC/GestionHotel.UI.MVC.csproj" />
+</Solution>

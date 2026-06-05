@@ -1,0 +1,13 @@
+﻿.sidebar {
+    background-color: #1f2d3d;
+    color: #fff;
+    padding: 1.5rem;
+}
+
+.offcanvas-start {
+    width: 250px;
+}
+
+.offcanvas-body {
+    background-color: #1f2d3d;
+}

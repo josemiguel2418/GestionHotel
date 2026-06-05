@@ -1,0 +1,10 @@
+﻿.sidebar {
+    background-color: #1f2d3d;
+    color: #fff;
+    padding: 1.5rem;
+    min-height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+}
+

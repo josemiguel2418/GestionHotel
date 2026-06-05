@@ -1,0 +1,32 @@
+﻿@model MenuViewModel
+
+@{
+    var controladorActual = @ViewContext.RouteData.Values["controller"]?.ToString();
+    string estaActivo(string controlador)
+    {
+        return controladorActual == controlador ? "active" : "";
+    }
+}
+
+<a class="@estaActivo("Recepcion")" asp-controller="Recepcion" asp-action="Index"><i class="bi bi-building"></i>Recepción</a>
+<a class="@estaActivo("Reservas")" href="#"><i class="bi bi-calendar2-week"></i>Reservas</a>
+<a class="dropdown-toggle"
+       data-bs-toggle="collapse"
+       href="#@Model.GestionMenuId"
+       role="button"
+       aria-expanded="false"
+       aria-controls="@Model.GestionMenuId">
+    <i class="bi bi-gear-fill"></i>Gestión
+</a>
+
+<div class="collapse" id="@Model.GestionMenuId">
+    <a href="#" class="submenu-item @estaActivo("Habitaciones")"><i class="bi bi-building-add"></i>Habitaciones</a>
+    <a href="#" class="submenu-item @estaActivo("TiposHabitaciones")"><i class="bi bi-building-gear"></i>Tipos de habitaciones</a>
+    <a href="#" class="submenu-item @estaActivo("Pisos")"><i class="bi bi-building-up"></i>Pisos</a>
+</div>
+
+<a class="@estaActivo("Clientes")" href="#"><i class="bi bi-people-fill"></i>Clientes</a>
+<a class="@estaActivo("Reportes")" href="#"><i class="bi bi-graph-up"></i>Reportes</a>
+<a class="@estaActivo("Usuarios")" href="#"><i class="bi bi-person-vcard-fill"></i>Usuarios</a>
+<a href="#"><i class="bi bi-door-open"></i>Salir</a>
+<small>jose@gmail.com</small>

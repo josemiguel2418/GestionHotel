@@ -1,0 +1,49 @@
+﻿using GestionHotel.UI.MVC.Models;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
+
+namespace GestionHotel.UI.MVC.Controllers
+{
+    public class UsuariosController : Controller
+    {
+        private readonly UserManager<IdentityUser> _userManager;
+        private readonly SignInManager<IdentityUser> _signInManager;
+
+        public UsuariosController(UserManager<IdentityUser> userManager,SignInManager<IdentityUser> signInManager)
+        {
+            _userManager = userManager;
+            _signInManager = signInManager;
+        }
+        [HttpGet]
+        [AllowAnonymous]
+        public IActionResult Registro()
+        {
+            return View();
+        }
+        [HttpPost]
+        [AllowAnonymous]
+        public async Task<IActionResult> Registro(UsuarioCreacionViewModel modelo)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(modelo);
+            }
+            var usuario = new IdentityUser { UserName = modelo.Email, Email = modelo.Email };
+            var resultado = await _userManager.CreateAsync(usuario, modelo.Password);
+            if (resultado.Succeeded)
+            {
+                await _signInManager.SignInAsync(usuario, isPersistent: false);
+                return RedirectToAction("Index", "Recepcion");
+            }
+            else
+            {
+                foreach (var error in resultado.Errors)
+                {
+                    ModelState.AddModelError(string.Empty, error.Description);
+                }
+                return View(modelo);
+            }
+        }
+    }
+}

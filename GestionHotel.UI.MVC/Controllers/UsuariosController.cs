@@ -45,5 +45,33 @@ namespace GestionHotel.UI.MVC.Controllers
                 return View(modelo);
             }
         }
+
+        [HttpGet]
+        [AllowAnonymous]
+        public IActionResult Login()
+        {
+            return View();
+        }
+        [HttpPost]
+        [AllowAnonymous]
+        public async Task<IActionResult> Login(LoginViewModel modelo)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(modelo);
+            }
+            
+            var resultado = await _signInManager.PasswordSignInAsync(modelo.Email,
+                           modelo.Password, modelo.Recuerdame, lockoutOnFailure: false);
+            if (resultado.Succeeded)
+            {
+                return RedirectToAction("Index", "Recepcion");
+            }
+            else
+            {
+                ModelState.AddModelError(string.Empty, "Email o password incorrecto.");
+                return View(modelo);
+            }
+        }
     }
 }

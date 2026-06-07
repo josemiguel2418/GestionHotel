@@ -3,20 +3,28 @@
     margin-bottom:1.5rem
 }
 
-.sidebar a{
-    color:#dae1e7;
-    text-decoration:none;
-    display:flex;
-    align-items:center;
-    gap:0.75rem;
-    padding:0.5rem 1rem;
-    margin-bottom:0.5rem;
+.sidebar a,.sidebar .btn-logout {
+    color: #dae1e7;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 1rem;
+    margin-bottom: 0.5rem;
     transition: background-color 0.2s;
 }
-.sidebar a:hover,.sidebar a.active{
-    background-color:#34495e;
-    color:#fff;
+
+.sidebar .btn-logout {
+    background: none;
+    border: none;
+    width:100%
 }
+
+.sidebar a:hover, .sidebar a.active,.sidebar .btn-logout:hover{
+    background-color: #34495e;
+    color: #fff;
+}
+
 .submenu-item {
     padding-left: 1.7rem !important;
     font-size: 0.95rem;

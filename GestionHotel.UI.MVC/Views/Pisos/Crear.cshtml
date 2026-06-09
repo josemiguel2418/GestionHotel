@@ -1,0 +1,20 @@
+﻿@model PisoCreacionViewModel
+@{
+    ViewData["Title"] = "Crear piso";
+}
+<h1>Crear Piso</h1>
+
+<form asp-action="Crear" class="border shadow-sm p-3 mb-5 rounded">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="Numero" class="form-label"></label>
+        <input asp-for="Numero" class="form-control">
+        <span asp-validation-for="Numero" class="text-danger"></span>
+    </div>
+    
+    <button type="submit" class="btn btn-primary">Crear</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>
+@section Scripts{
+    <partial name="_ValidationScriptsPartial" />
+}

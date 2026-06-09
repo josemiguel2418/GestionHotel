@@ -13,5 +13,9 @@ namespace GestionHotel.UI.MVC.Controllers
             };
             return View(modelo);
         }
+        public IActionResult ErrorGeneral()
+        {
+            return View();
+        }
     }
 }

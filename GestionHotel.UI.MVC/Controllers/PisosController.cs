@@ -66,6 +66,10 @@ namespace GestionHotel.UI.MVC.Controllers
             {
                 return RedirectToAction("RecursoNoEncontrado", "Error", new {Mensaje=ex.Message});
             }
+            catch(Exception)
+            {
+                return RedirectToAction("ErrorGeneral", "Error");
+            }
         }
         [HttpPost]
         public async Task<IActionResult> Editar(PisoEdicionViewModel modelo)
@@ -92,6 +96,43 @@ namespace GestionHotel.UI.MVC.Controllers
                     "Ha ocurrido un error inesperado.");
 
                 return View(modelo);
+            }
+        }
+        [HttpGet]
+        public async Task<IActionResult> Borrar(int id)
+        {
+            try
+            {
+                var pisoDTO = await _pisoService.ObtenerPorIdAsync(id);
+                var modelo = new PisoEliminacionViewModel { Id = pisoDTO.Id,Numero= pisoDTO.Numero };
+                return View(modelo);
+
+            }
+            catch (KeyNotFoundException ex)
+            {
+                return RedirectToAction("RecursoNoEncontrado", "Error", new { Mensaje = ex.Message });
+            }
+            catch (Exception)
+            {
+                return RedirectToAction("ErrorGeneral", "Error");
+            }
+        }
+        [HttpPost]
+        public async Task<IActionResult> BorrarPiso(int id)
+        {
+            try
+            {
+                await _pisoService.EliminarAsync(id);
+                return RedirectToAction("Index");
+
+            }
+            catch (KeyNotFoundException ex)
+            {
+                return RedirectToAction("RecursoNoEncontrado", "Error", new { Mensaje = ex.Message });
+            }
+            catch (Exception)
+            {
+                return RedirectToAction("ErrorGeneral", "Error");
             }
         }
     }

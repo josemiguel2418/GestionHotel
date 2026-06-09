@@ -1,0 +1,18 @@
+﻿@model RecursoNoEncontradoViewModel
+
+@{
+    ViewData["Title"] = "Recurso no encontrado";
+}
+
+<h1>Recurso no encontrado</h1>
+
+<p>
+    @(string.IsNullOrWhiteSpace(Model.Mensaje)
+        ? "El recurso solicitado no existe."
+        : Model.Mensaje)
+</p>
+
+<a asp-controller="Recepcion" asp-action="Index"
+       class="btn btn-primary">
+    Volver al inicio
+</a>

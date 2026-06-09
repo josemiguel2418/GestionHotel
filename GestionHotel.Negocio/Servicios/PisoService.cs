@@ -31,10 +31,7 @@ namespace GestionHotel.Negocio.Servicios
 
         public async Task InsertarAsync(PisoCreacionDTO pisoCreacionDTO)
         {
-            if(pisoCreacionDTO.Numero <= 0)
-            {
-                throw new ArgumentOutOfRangeException(nameof(pisoCreacionDTO.Numero), "El número de piso debe ser mayor que cero.");
-            }
+
             var existePiso = await _pisoRepository.ExisteNumeroAsync(pisoCreacionDTO.Numero);
             if (existePiso)
             {

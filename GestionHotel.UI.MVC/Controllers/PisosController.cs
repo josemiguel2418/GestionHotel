@@ -39,12 +39,6 @@ namespace GestionHotel.UI.MVC.Controllers
                 await pisoService.InsertarAsync(pisoDTO);
                 return RedirectToAction("Index");
             }
-            catch (ArgumentOutOfRangeException ex)
-            {
-                ModelState.AddModelError(nameof(modelo.Numero), ex.Message);
-                return View(modelo);
-
-            }
             catch (InvalidOperationException ex)
             {
                 ModelState.AddModelError(nameof(modelo.Numero), ex.Message);

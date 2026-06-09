@@ -6,4 +6,9 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\GestionHotel.Datos\GestionHotel.Datos.csproj" />
+    <ProjectReference Include="..\GestionHotel.Entidades\GestionHotel.Entidades.csproj" />
+  </ItemGroup>
+
 </Project>

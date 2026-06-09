@@ -16,6 +16,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\GestionHotel.Datos\GestionHotel.Datos.csproj" />
+    <ProjectReference Include="..\GestionHotel.Negocio\GestionHotel.Negocio.csproj" />
   </ItemGroup>
 
 </Project>

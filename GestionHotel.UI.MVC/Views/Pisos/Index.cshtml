@@ -1,0 +1,38 @@
+﻿@model List<PisoViewModel>
+@{
+    ViewData["Title"] = "Indice de pisos";
+}
+<h1>Pisos</h1>
+
+<div class="border shadow-sm p-3 mb-5 rounded">
+    <a class="btn btn-primary fw-bold mb-4" asp-action="Crear">Nuevo Piso</a>
+    @if (Model.Count > 0)
+    {
+        <table class="table table-striped shadow-sm p-3 mb-4 border">
+            <thead>
+                <tr>
+                    <th scope="col">Número del piso</th>
+                    <th scope="col">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var piso in Model)
+                {
+                    <tr>
+                        <th scope="row">@piso.Numero</th>
+                        <td>
+                            <a class="btn btn-warning" asp-action="Editar" asp-route-id="@piso.Id">Editar</a>
+                            <a class="btn btn-danger" asp-action="Eliminar" asp-route-id="@piso.Id">Eliminar</a>
+                        </td>
+                    </tr>
+                }
+                
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <h4>No hay pisos registrados</h4>
+    }
+</div>
+

@@ -1,10 +1,16 @@
 using GestionHotel.Datos.DataContext;
+using GestionHotel.Datos.Repositorios;
+using GestionHotel.Datos.Repositorios.Interfaces;
+using GestionHotel.Negocio.Servicios;
+using GestionHotel.Negocio.Servicios.Interfaces;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
+builder.Services.AddScoped<IPisoService, PisoService>();
+builder.Services.AddScoped<IPisoRepository, PisoRepository>();
 builder.Services.AddControllersWithViews();
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 builder.Services.AddDbContext<ApplicationDbContext>(options =>

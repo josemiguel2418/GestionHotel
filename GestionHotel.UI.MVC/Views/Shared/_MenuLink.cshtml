@@ -22,7 +22,7 @@
 <div class="collapse" id="@Model.GestionMenuId">
     <a href="#" class="submenu-item @estaActivo("Habitaciones")"><i class="bi bi-building-add"></i>Habitaciones</a>
     <a href="#" class="submenu-item @estaActivo("TiposHabitaciones")"><i class="bi bi-building-gear"></i>Tipos de habitaciones</a>
-    <a href="#" class="submenu-item @estaActivo("Pisos")"><i class="bi bi-building-up"></i>Pisos</a>
+    <a asp-controller="Pisos" asp-action="Index" class="submenu-item @estaActivo("Pisos")"><i class="bi bi-building-up"></i>Pisos</a>
 </div>
 
 <a class="@estaActivo("Clientes")" href="#"><i class="bi bi-people-fill"></i>Clientes</a>

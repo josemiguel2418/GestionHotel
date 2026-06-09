@@ -45,10 +45,10 @@ namespace GestionHotel.Negocio.Servicios
         }
         public async Task EditarAsync(PisoEdicionDTO pisoEdicionDTO)
         {
-            if (pisoEdicionDTO.Numero <= 0)
-            {
-                throw new ArgumentOutOfRangeException(nameof(pisoEdicionDTO.Numero), "El número de piso debe ser mayor que cero.");
-            }
+            //if (pisoEdicionDTO.Numero <= 0)
+            //{
+            //    throw new ArgumentOutOfRangeException(nameof(pisoEdicionDTO.Numero), "El número de piso debe ser mayor que cero.");
+            //}
 
             var existePiso = await _pisoRepository.ExisteNumeroAsync(pisoEdicionDTO.Numero);
             if (existePiso)

@@ -53,5 +53,46 @@ namespace GestionHotel.UI.MVC.Controllers
                 return View(modelo);
             }
         }
+        [HttpGet]
+        public async Task<IActionResult> Editar(int id)
+        {
+            try
+            {
+                var pisoDTO = await pisoService.ObtenerPorIdAsync(id);
+                var modelo = new PisoEdicionViewModel { Id = pisoDTO.Id, Numero = pisoDTO.Numero };
+                return View(modelo);
+            }
+            catch (KeyNotFoundException ex)
+            {
+                return RedirectToAction("RecursoNoEncontrado", "Error", new {Mensaje=ex.Message});
+            }
+        }
+        [HttpPost]
+        public async Task<IActionResult> Editar(PisoEdicionViewModel modelo)
+        {
+            try
+            {
+                var pisoDTO = new PisoEdicionDTO { Id = modelo.Id, Numero = modelo.Numero };
+                await pisoService.EditarAsync(pisoDTO);
+                return RedirectToAction("Index");
+            }
+            catch(InvalidOperationException ex)
+            {
+                ModelState.AddModelError(nameof(modelo.Numero), ex.Message);
+                return View(modelo);
+            }
+            catch (KeyNotFoundException ex)
+            {
+                return RedirectToAction("RecursoNoEncontrado", "Error", new { Mensaje = ex.Message });
+            }
+            catch (Exception)
+            {
+                ModelState.AddModelError(
+                    string.Empty,
+                    "Ha ocurrido un error inesperado.");
+
+                return View(modelo);
+            }
+        }
     }
 }

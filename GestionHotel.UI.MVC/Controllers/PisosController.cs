@@ -7,16 +7,16 @@ namespace GestionHotel.UI.MVC.Controllers
 {
     public class PisosController : Controller
     {
-        private readonly IPisoService pisoService;
+        private readonly IPisoService _pisoService;
 
         public PisosController(IPisoService pisoService)
         {
-            this.pisoService = pisoService;
+            _pisoService = pisoService;
         }
         [HttpGet]
         public async Task<IActionResult> Index()
         {
-            var pisosDTO = await pisoService.ObtenerTodosAsync();
+            var pisosDTO = await _pisoService.ObtenerTodosAsync();
             var pisosViewModel = pisosDTO.Select(p => new PisoViewModel { Id = p.Id, Numero = p.Numero }).ToList();
             return View(pisosViewModel);
         }
@@ -36,7 +36,7 @@ namespace GestionHotel.UI.MVC.Controllers
             try
             {
                 var pisoDTO = new PisoCreacionDTO { Numero = modelo.Numero };
-                await pisoService.InsertarAsync(pisoDTO);
+                await _pisoService.InsertarAsync(pisoDTO);
                 return RedirectToAction("Index");
             }
             catch (InvalidOperationException ex)
@@ -58,7 +58,7 @@ namespace GestionHotel.UI.MVC.Controllers
         {
             try
             {
-                var pisoDTO = await pisoService.ObtenerPorIdAsync(id);
+                var pisoDTO = await _pisoService.ObtenerPorIdAsync(id);
                 var modelo = new PisoEdicionViewModel { Id = pisoDTO.Id, Numero = pisoDTO.Numero };
                 return View(modelo);
             }
@@ -73,7 +73,7 @@ namespace GestionHotel.UI.MVC.Controllers
             try
             {
                 var pisoDTO = new PisoEdicionDTO { Id = modelo.Id, Numero = modelo.Numero };
-                await pisoService.EditarAsync(pisoDTO);
+                await _pisoService.EditarAsync(pisoDTO);
                 return RedirectToAction("Index");
             }
             catch(InvalidOperationException ex)

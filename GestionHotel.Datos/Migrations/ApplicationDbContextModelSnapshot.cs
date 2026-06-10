@@ -38,7 +38,10 @@ namespace GestionHotel.Datos.Migrations
                     b.HasIndex("Numero")
                         .IsUnique();
 
-                    b.ToTable("Pisos");
+                    b.ToTable("Pisos", t =>
+                        {
+                            t.HasCheckConstraint("CK_Piso_Numero_MayorQueCero", "Numero > 0");
+                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>

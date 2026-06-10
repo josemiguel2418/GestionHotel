@@ -1,4 +1,5 @@
-﻿using GestionHotel.Negocio.Servicios.Interfaces;
+﻿using GestionHotel.Negocio.Dtos;
+using GestionHotel.Negocio.Servicios.Interfaces;
 using GestionHotel.UI.MVC.Models;
 using Microsoft.AspNetCore.Mvc;
 
@@ -16,7 +17,7 @@ namespace GestionHotel.UI.MVC.Controllers
         public async Task<IActionResult> Index()
         {
             var tiposHabitacionesDTO = await _tipoHabitacionService.ObtenerTodosAsync();
-            var tiposHabitacionesViewModel = tiposHabitacionesDTO.Select(th=>new TipoHabitacionViewModel
+            var tiposHabitacionesViewModel = tiposHabitacionesDTO.Select(th => new TipoHabitacionViewModel
             {
                 Id = th.Id,
                 Descripcion = th.Descripcion,
@@ -24,6 +25,43 @@ namespace GestionHotel.UI.MVC.Controllers
                 Precio = th.Precio
             }).ToList();
             return View(tiposHabitacionesViewModel);
+        }
+        [HttpGet]
+        public IActionResult Crear()
+        {
+            return View();
+        }
+        [HttpPost]
+        public async Task<IActionResult> Crear(TipoHabitacionCreacionViewModel modelo)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(modelo);
+            }
+            try
+            {
+                var tipoHabitacionDTO = new TipoHabitacionCreacionDTO
+                {
+                    Nombre = modelo.Nombre,
+                    Descripcion = modelo.Descripcion,
+                    Precio = modelo.Precio
+                };
+                await _tipoHabitacionService.InsertarAsync(tipoHabitacionDTO);
+                return RedirectToAction("Index");
+            }
+            catch (InvalidOperationException ex)
+            {
+                ModelState.AddModelError(nameof(modelo.Nombre), ex.Message);
+                return View(modelo);
+            }
+            catch (Exception)
+            {
+                ModelState.AddModelError(
+                    string.Empty,
+                    "Ha ocurrido un error inesperado.");
+
+                return View(modelo);
+            }
         }
     }
 }

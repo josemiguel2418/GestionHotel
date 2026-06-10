@@ -118,5 +118,45 @@ namespace GestionHotel.UI.MVC.Controllers
                 return View(modelo);
             }
         }
+        [HttpGet]
+        public async Task<IActionResult> Borrar(int id)
+        {
+            try
+            {
+                var tipoHabitacionDTO = await _tipoHabitacionService.ObtenerPorIdAsync(id);
+                var modelo = new TipoHabitacionEliminacionViewModel 
+                {
+                    Id =  tipoHabitacionDTO.Id,
+                    Nombre = tipoHabitacionDTO.Nombre 
+                };
+                return View(modelo);
+            }
+            catch (KeyNotFoundException ex)
+            {
+                return RedirectToAction("RecursoNoEncontrado", "Error", new { Mensaje = ex.Message });
+            }
+            catch (Exception) 
+            {
+                return RedirectToAction("ErrorGeneral", "Error");
+            }
+        }
+        [HttpPost]
+        public async Task<IActionResult> BorrarTipoHabitacion(int id)
+        {
+            try
+            {
+                await _tipoHabitacionService.EliminarAsync(id);
+                return RedirectToAction("Index");
+            }
+            catch(KeyNotFoundException ex)
+            {
+                return RedirectToAction("RecursoNoEncontrado", "Error", new { Mensaje = ex.Message });
+
+            }
+            catch (Exception)
+            {
+                return RedirectToAction("ErrorGeneral", "Error");
+            }
+        }
     }
 }

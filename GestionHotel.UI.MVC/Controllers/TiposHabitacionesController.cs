@@ -63,5 +63,60 @@ namespace GestionHotel.UI.MVC.Controllers
                 return View(modelo);
             }
         }
+        [HttpGet]
+        public async Task<IActionResult> Editar(int id)
+        {
+            try
+            {
+                var tipoHabitacionDTO = await _tipoHabitacionService.ObtenerPorIdAsync(id);
+                var modelo = new TipoHabitacionEdicionViewModel
+                { 
+                    Id = tipoHabitacionDTO.Id, 
+                    Nombre = tipoHabitacionDTO.Nombre,
+                    Descripcion = tipoHabitacionDTO.Descripcion,
+                    Precio = tipoHabitacionDTO.Precio
+                };
+                return View(modelo);
+            }
+            catch (KeyNotFoundException ex)
+            {
+                return RedirectToAction("RecursoNoEncontrado", "Error", new { Mensaje = ex.Message });
+            }
+            catch (Exception)
+            {
+                return RedirectToAction("ErrorGeneral", "Error");
+            }
+        }
+        [HttpPost]
+        public async Task<IActionResult> Editar(TipoHabitacionEdicionViewModel modelo)
+        {
+            try
+            {
+                var tipoHabitacionDTO = new TipoHabitacionEdicionDTO
+                {
+                    Id = modelo.Id,
+                    Nombre = modelo.Nombre,
+                    Descripcion = modelo.Descripcion,
+                    Precio = modelo.Precio
+                };
+                await _tipoHabitacionService.EditarAsync(tipoHabitacionDTO);
+                return RedirectToAction("Index");
+            }catch(InvalidOperationException ex)
+            {
+                ModelState.AddModelError(nameof(modelo.Nombre), ex.Message);
+                return View(modelo);
+            }catch(KeyNotFoundException ex)
+            {
+                return RedirectToAction("RecursoNoEncontrado", "Error", new { Mensaje = ex.Message });
+            }
+            catch (Exception)
+            {
+                ModelState.AddModelError(
+                   string.Empty,
+                   "Ha ocurrido un error inesperado.");
+
+                return View(modelo);
+            }
+        }
     }
 }

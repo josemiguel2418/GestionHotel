@@ -18,9 +18,17 @@ namespace GestionHotel.Datos.DataContext
                 .IsUnique();
                 entity.ToTable(t => t.HasCheckConstraint("CK_Piso_Numero_MayorQueCero", "Numero > 0"));
             });
+            builder.Entity<TipoHabitacion>(entity =>
+            {
+                entity.HasIndex(th => th.Nombre).IsUnique();
+                entity.Property(th => th.Nombre).IsRequired().HasMaxLength(50);
+                entity.Property(th => th.Descripcion).IsRequired().HasMaxLength(150);
+                entity.Property(th => th.Precio).HasPrecision(18, 2);
+            });
 
         }
         public DbSet<Piso> Pisos { get; set; }
+        public DbSet<TipoHabitacion> TiposHabitaciones { get; set; }
         
     }
 }

@@ -12,6 +12,8 @@ builder.Services.AddScoped<IPisoService, PisoService>();
 builder.Services.AddScoped<IPisoRepository, PisoRepository>();
 builder.Services.AddScoped<ITipoHabitacionRepository, TipoHabitacionRepository>();
 builder.Services.AddScoped<ITipoHabitacionService, TipoHabitacionService>();
+builder.Services.AddScoped<IHabitacionRepository, HabitacionRepository>();
+builder.Services.AddScoped<IHabitacionService, HabitacionService>();
 
 builder.Services.AddControllersWithViews();
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");

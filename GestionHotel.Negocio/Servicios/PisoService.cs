@@ -72,5 +72,16 @@ namespace GestionHotel.Negocio.Servicios
 
         }
 
+        public async Task<List<OpcionDTO>> ObtenerOpcionesAsync()
+        {
+            var pisos = await _pisoRepository.ObtenerTodosAsync();
+
+            return pisos.Select(p => new OpcionDTO
+            {
+                Id = p.Id,
+                Nombre = $"Piso {p.Numero}"
+            }).ToList();
+        }
+
     }
 }

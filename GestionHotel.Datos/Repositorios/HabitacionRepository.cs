@@ -15,7 +15,12 @@ namespace GestionHotel.Datos.Repositorios
         }
         public async Task<List<Habitacion>> ObtenerTodosAsync()
         {
-            return await _context.Habitaciones.ToListAsync();
+            return await _context.
+                Habitaciones.
+                Include(h=>h.Piso).
+                Include(h=>h.EstadoHabitacion).
+                Include(h=>h.TipoHabitacion).
+                ToListAsync();
         }
         public async Task<Habitacion?> ObtenerPorIdAsync(int id)
         {

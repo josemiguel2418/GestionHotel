@@ -1,16 +1,22 @@
-﻿using GestionHotel.Negocio.Servicios.Interfaces;
+﻿using GestionHotel.Negocio.Dtos;
+using GestionHotel.Negocio.Servicios.Interfaces;
 using GestionHotel.UI.MVC.Models;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace GestionHotel.UI.MVC.Controllers
 {
     public class HabitacionesController : Controller
     {
         private readonly IHabitacionService _habitacionService;
+        private readonly ITipoHabitacionService _tipoHabitacionService;
+        private readonly IPisoService _pisoService;
 
-        public HabitacionesController(IHabitacionService habitacionService)
+        public HabitacionesController(IHabitacionService habitacionService,ITipoHabitacionService tipoHabitacionService,IPisoService pisoService)
         {
             _habitacionService = habitacionService;
+            _tipoHabitacionService = tipoHabitacionService;
+            _pisoService = pisoService;
         }
         [HttpGet]
         public async Task<IActionResult> Index()
@@ -25,6 +31,63 @@ namespace GestionHotel.UI.MVC.Controllers
             }).ToList();
             
             return View(habitacionesViewModel);
+        }
+        [HttpGet]
+        public async Task<IActionResult> Crear()
+        {
+            var pisos = await _pisoService.ObtenerOpcionesAsync();
+            var tiposHabitaciones = await _tipoHabitacionService.ObtenerOpcionesAsync();
+            var modelo = new HabitacionCreacionViewModel
+            {
+                Pisos = pisos.Select(p => new SelectListItem { Text = p.Nombre, Value = p.Id.ToString() }),
+                TiposHabitaciones = tiposHabitaciones.Select(th=>new SelectListItem { Text=th.Nombre,Value=th.Id.ToString()})
+            };
+            return View(modelo);
+        }
+        [HttpPost]
+        public async Task<IActionResult> Crear(HabitacionCreacionViewModel modelo)
+        {
+            if (!ModelState.IsValid)
+            {
+                await CargarOpcionesAsync(modelo);
+                return View(modelo);
+            }
+            try
+            {
+                var habitacionDTO = new HabitacionCreacionDTO
+                {
+                    NumeroHabitacion = modelo.NumeroHabitacion,
+                    PisoId = modelo.PisoId,
+                    TipoHabitacionId = modelo.TipoHabitacionId
+                };
+                await _habitacionService.InsertarAsync(habitacionDTO);
+                return RedirectToAction("Index");
+            }
+            catch (InvalidOperationException ex)
+            {
+                await CargarOpcionesAsync(modelo);
+
+                ModelState.AddModelError(nameof(modelo.NumeroHabitacion), ex.Message);
+                return View(modelo);
+            }
+            catch (Exception)
+            {
+                ModelState.AddModelError(
+                    string.Empty,
+                    "Ha ocurrido un error inesperado.");
+
+                await CargarOpcionesAsync(modelo);
+
+                return View(modelo);
+            }
+        }
+        private async Task CargarOpcionesAsync(ISeleccionHabitacionViewModel modelo)
+        {
+            var pisos = await _pisoService.ObtenerOpcionesAsync();
+            var tiposHabitaciones = await _tipoHabitacionService.ObtenerOpcionesAsync();
+
+            modelo.Pisos = pisos.Select(p => new SelectListItem { Text = p.Nombre, Value = p.Id.ToString() });
+            modelo.TiposHabitaciones = tiposHabitaciones.Select(th => new SelectListItem { Text = th.Nombre, Value = th.Id.ToString() });
         }
     }
 }

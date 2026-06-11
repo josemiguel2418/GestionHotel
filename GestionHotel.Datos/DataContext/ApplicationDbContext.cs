@@ -12,6 +12,7 @@ namespace GestionHotel.Datos.DataContext
         protected override void OnModelCreating(ModelBuilder builder)
         {
             base.OnModelCreating(builder);
+
             builder.Entity<Piso>(entity =>
             {
                 entity.HasIndex(p => p.Numero)
@@ -30,13 +31,36 @@ namespace GestionHotel.Datos.DataContext
             builder.Entity<EstadoHabitacion>(entity =>
             {
                 entity.HasIndex(eh => eh.Nombre).IsUnique();
-                entity.Property(eh=> eh.Nombre).IsRequired().HasMaxLength(30);
+                entity.Property(eh => eh.Nombre).IsRequired().HasMaxLength(30);
+            });
+
+            builder.Entity<Habitacion>(entity =>
+            {
+                entity.HasIndex(h => h.NumeroHabitacion).IsUnique();
+                
+                entity.ToTable(t => t.HasCheckConstraint("CK_Habitaciones_NumeroHabitacion_MayorQueCero", "NumeroHabitacion > 0"));
+
+                entity.HasOne(h => h.Piso)
+                  .WithMany()
+                  .HasForeignKey(h => h.PisoId)
+                  .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne(h => h.TipoHabitacion)
+                      .WithMany()
+                      .HasForeignKey(h => h.TipoHabitacionId)
+                      .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne(h => h.EstadoHabitacion)
+                      .WithMany()
+                      .HasForeignKey(h => h.EstadoHabitacionId)
+                      .OnDelete(DeleteBehavior.Restrict);
             });
 
         }
         public DbSet<Piso> Pisos { get; set; }
         public DbSet<TipoHabitacion> TiposHabitaciones { get; set; }
         public DbSet<EstadoHabitacion> EstadosHabitaciones { get; set; }
-        
+        public DbSet<Habitacion> Habitaciones { get; set; }
+
     }
 }

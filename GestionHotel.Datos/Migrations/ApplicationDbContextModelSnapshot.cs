@@ -43,6 +43,43 @@ namespace GestionHotel.Datos.Migrations
                     b.ToTable("EstadosHabitaciones");
                 });
 
+            modelBuilder.Entity("GestionHotel.Entidades.Habitaciones.Habitacion", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("EstadoHabitacionId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("NumeroHabitacion")
+                        .HasColumnType("int");
+
+                    b.Property<int>("PisoId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("TipoHabitacionId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EstadoHabitacionId");
+
+                    b.HasIndex("NumeroHabitacion")
+                        .IsUnique();
+
+                    b.HasIndex("PisoId");
+
+                    b.HasIndex("TipoHabitacionId");
+
+                    b.ToTable("Habitaciones", t =>
+                        {
+                            t.HasCheckConstraint("CK_Habitaciones_NumeroHabitacion_MayorQueCero", "NumeroHabitacion > 0");
+                        });
+                });
+
             modelBuilder.Entity("GestionHotel.Entidades.Habitaciones.Piso", b =>
                 {
                     b.Property<int>("Id")
@@ -291,6 +328,33 @@ namespace GestionHotel.Datos.Migrations
                     b.HasKey("UserId", "LoginProvider", "Name");
 
                     b.ToTable("AspNetUserTokens", (string)null);
+                });
+
+            modelBuilder.Entity("GestionHotel.Entidades.Habitaciones.Habitacion", b =>
+                {
+                    b.HasOne("GestionHotel.Entidades.Habitaciones.EstadoHabitacion", "EstadoHabitacion")
+                        .WithMany()
+                        .HasForeignKey("EstadoHabitacionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("GestionHotel.Entidades.Habitaciones.Piso", "Piso")
+                        .WithMany()
+                        .HasForeignKey("PisoId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("GestionHotel.Entidades.Habitaciones.TipoHabitacion", "TipoHabitacion")
+                        .WithMany()
+                        .HasForeignKey("TipoHabitacionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("EstadoHabitacion");
+
+                    b.Navigation("Piso");
+
+                    b.Navigation("TipoHabitacion");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>

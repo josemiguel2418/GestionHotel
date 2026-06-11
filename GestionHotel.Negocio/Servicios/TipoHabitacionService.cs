@@ -81,7 +81,16 @@ namespace GestionHotel.Negocio.Servicios
             {
                 throw new KeyNotFoundException($"No se encontró el tipo de habitación con Id {id} para eliminar.");
             }
+        }
+        public async Task<List<OpcionDTO>> ObtenerOpcionesAsync()
+        {
+            var tiposHabitacionesBD = await _tipoHabitacionRepository.ObtenerTodosAsync();
 
+            return tiposHabitacionesBD.Select(t => new OpcionDTO
+            {
+                Id = t.Id,
+                Nombre = t.Nombre
+            }).ToList();
         }
     }
 }

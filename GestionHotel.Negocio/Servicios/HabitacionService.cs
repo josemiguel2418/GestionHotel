@@ -12,6 +12,16 @@ namespace GestionHotel.Negocio.Servicios
         {
             _habitacionRepository = habitacionRepository;
         }
-
+        public async Task<List<HabitacionDTO>> ObtenerTodosAsync()
+        {
+            var habitacionBD = await _habitacionRepository.ObtenerTodosAsync();
+            return habitacionBD.Select(h => new HabitacionDTO
+            {
+                Id = h.Id,
+                NumeroHabitacion = h.NumeroHabitacion,
+                NumeroPiso = h.Piso.Numero,
+                TipoHabitacion = h.TipoHabitacion.Nombre
+            }).ToList();
+        }
     }
 }

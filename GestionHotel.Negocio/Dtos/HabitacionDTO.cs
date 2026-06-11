@@ -1,0 +1,10 @@
+﻿namespace GestionHotel.Negocio.Dtos
+{
+    public class HabitacionDTO
+    {
+        public int Id { get; set; }
+        public int NumeroHabitacion { get; set; }
+        public required string TipoHabitacion { get; set; }
+        public int NumeroPiso { get; set; }
+    }
+}

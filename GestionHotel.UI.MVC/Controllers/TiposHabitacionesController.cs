@@ -91,6 +91,10 @@ namespace GestionHotel.UI.MVC.Controllers
         [HttpPost]
         public async Task<IActionResult> Editar(TipoHabitacionEdicionViewModel modelo)
         {
+            if (!ModelState.IsValid)
+            {
+                return View(modelo);
+            }
             try
             {
                 var tipoHabitacionDTO = new TipoHabitacionEdicionDTO

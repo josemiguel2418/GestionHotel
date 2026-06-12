@@ -75,6 +75,10 @@ namespace GestionHotel.UI.MVC.Controllers
         [HttpPost]
         public async Task<IActionResult> Editar(PisoEdicionViewModel modelo)
         {
+            if (!ModelState.IsValid)
+            {
+                return View(modelo);
+            }
             try
             {
                 var pisoDTO = new PisoEdicionDTO { Id = modelo.Id, Numero = modelo.Numero };

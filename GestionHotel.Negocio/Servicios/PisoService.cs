@@ -1,4 +1,5 @@
-﻿using GestionHotel.Datos.Repositorios.Interfaces;
+﻿using GestionHotel.Compartidos.Exceptions;
+using GestionHotel.Datos.Repositorios.Interfaces;
 using GestionHotel.Entidades.Habitaciones;
 using GestionHotel.Negocio.Dtos;
 using GestionHotel.Negocio.Servicios.Interfaces;
@@ -24,7 +25,7 @@ namespace GestionHotel.Negocio.Servicios
             var piso = await _pisoRepository.ObtenerPorIdAsync(id);
             if(piso is null)
             {
-                throw new KeyNotFoundException($"No existe un piso con Id {id}");
+                throw new EntityNotFoundException($"No existe un piso con Id {id}");
             }
             return new PisoDTO { Id = piso.Id,Numero=piso.Numero};
         }
@@ -59,7 +60,7 @@ namespace GestionHotel.Negocio.Servicios
             var resultado = await _pisoRepository.EditarAsync(piso);
             if (!resultado)
             {
-                throw new KeyNotFoundException($"No se encontró el piso con Id {pisoEdicionDTO.Id} para editar.");
+                throw new EntityNotFoundException($"No se encontró el piso con Id {pisoEdicionDTO.Id} para editar.");
             }
         }
         public async Task EliminarAsync(int id)
@@ -67,7 +68,7 @@ namespace GestionHotel.Negocio.Servicios
             var resultado = await _pisoRepository.EliminarAsync(id);
             if (!resultado)
             {
-                throw new KeyNotFoundException($"No se encontró el piso con Id {id} para eliminar.");
+                throw new EntityNotFoundException($"No se encontró el piso con Id {id} para eliminar.");
             }
 
         }

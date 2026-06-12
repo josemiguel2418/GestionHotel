@@ -74,7 +74,7 @@ namespace GestionHotel.UI.MVC.Controllers
             catch(EntityNotFoundException ex)
             {
                 await CargarOpcionesAsync(modelo);
-                ModelState.AddModelError(ex.NombrePropiedad, ex.Message);
+                ModelState.AddModelError(ex.NombrePropiedad!, ex.Message);
                 return View(modelo);
             }
             catch (Exception)

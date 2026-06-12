@@ -1,4 +1,5 @@
-﻿using GestionHotel.Negocio.Dtos;
+﻿using GestionHotel.Compartidos.Exceptions;
+using GestionHotel.Negocio.Dtos;
 using GestionHotel.Negocio.Servicios.Interfaces;
 using GestionHotel.UI.MVC.Models;
 using Microsoft.AspNetCore.Mvc;
@@ -62,7 +63,7 @@ namespace GestionHotel.UI.MVC.Controllers
                 var modelo = new PisoEdicionViewModel { Id = pisoDTO.Id, Numero = pisoDTO.Numero };
                 return View(modelo);
             }
-            catch (KeyNotFoundException ex)
+            catch (EntityNotFoundException ex)
             {
                 return RedirectToAction("RecursoNoEncontrado", "Error", new {Mensaje=ex.Message});
             }
@@ -85,7 +86,7 @@ namespace GestionHotel.UI.MVC.Controllers
                 ModelState.AddModelError(nameof(modelo.Numero), ex.Message);
                 return View(modelo);
             }
-            catch (KeyNotFoundException ex)
+            catch (EntityNotFoundException ex)
             {
                 return RedirectToAction("RecursoNoEncontrado", "Error", new { Mensaje = ex.Message });
             }
@@ -108,7 +109,7 @@ namespace GestionHotel.UI.MVC.Controllers
                 return View(modelo);
 
             }
-            catch (KeyNotFoundException ex)
+            catch (EntityNotFoundException ex)
             {
                 return RedirectToAction("RecursoNoEncontrado", "Error", new { Mensaje = ex.Message });
             }
@@ -126,7 +127,7 @@ namespace GestionHotel.UI.MVC.Controllers
                 return RedirectToAction("Index");
 
             }
-            catch (KeyNotFoundException ex)
+            catch (EntityNotFoundException ex)
             {
                 return RedirectToAction("RecursoNoEncontrado", "Error", new { Mensaje = ex.Message });
             }

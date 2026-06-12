@@ -94,7 +94,7 @@ namespace GestionHotel.UI.MVC.Controllers
         {
             try
             {
-                var habitacionDTO = await _habitacionService.ObtenerPorIdParaEdicionAsync(id);
+                var habitacionDTO = await _habitacionService.ObtenerPorIdAsync(id);
                 var modelo = new HabitacionEdicionViewModel
                 {
                     Id = habitacionDTO.Id,

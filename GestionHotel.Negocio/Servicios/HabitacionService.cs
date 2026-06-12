@@ -19,10 +19,10 @@ namespace GestionHotel.Negocio.Servicios
             _pisoRepository = pisoRepository;
             _tipoHabitacionRepository = tipoHabitacionRepository;
         }
-        public async Task<List<HabitacionDTO>> ObtenerTodosAsync()
+        public async Task<List<HabitacionDetalleDTO>> ObtenerTodosAsync()
         {
             var habitacionBD = await _habitacionRepository.ObtenerTodosAsync();
-            return habitacionBD.Select(h => new HabitacionDTO
+            return habitacionBD.Select(h => new HabitacionDetalleDTO
             {
                 Id = h.Id,
                 NumeroHabitacion = h.NumeroHabitacion,
@@ -30,14 +30,15 @@ namespace GestionHotel.Negocio.Servicios
                 TipoHabitacion = h.TipoHabitacion.Nombre
             }).ToList();
         }
-        public async Task<HabitacionEdicionDTO> ObtenerPorIdParaEdicionAsync(int id)
+        
+        public async Task<HabitacionDTO> ObtenerPorIdAsync(int id)
         {
             var habitacionBD = await _habitacionRepository.ObtenerPorIdAsync(id);
             if(habitacionBD is null)
             {
                 throw new EntityNotFoundException($"No existe una habitación con Id {id}");
             }
-            return new HabitacionEdicionDTO
+            return new HabitacionDTO
             {
                 Id = habitacionBD.Id,
                 NumeroHabitacion = habitacionBD.NumeroHabitacion,
@@ -45,6 +46,7 @@ namespace GestionHotel.Negocio.Servicios
                 TipoHabitacionId = habitacionBD.TipoHabitacionId
             };
         }
+        
         public async Task InsertarAsync(HabitacionCreacionDTO modeloCreacionDTO)
         {
             if(await _habitacionRepository.ExisteNumeroHabitacionAsync(modeloCreacionDTO.NumeroHabitacion))

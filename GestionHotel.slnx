@@ -3,4 +3,5 @@
   <Project Path="GestionHotel.Entidades/GestionHotel.Entidades.csproj" />
   <Project Path="GestionHotel.Negocio/GestionHotel.Negocio.csproj" />
   <Project Path="GestionHotel.UI.MVC/GestionHotel.UI.MVC.csproj" />
+  <Project Path="Shared/GestionHotel.Compartidos.csproj" Id="8c6eb58a-b265-4fa4-a00f-090ac5b7af4c" />
 </Solution>

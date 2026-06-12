@@ -1,4 +1,5 @@
-﻿using GestionHotel.Negocio.Dtos;
+﻿using GestionHotel.Compartidos.Exceptions;
+using GestionHotel.Negocio.Dtos;
 using GestionHotel.Negocio.Servicios.Interfaces;
 using GestionHotel.UI.MVC.Models;
 using Microsoft.AspNetCore.Mvc;
@@ -68,6 +69,12 @@ namespace GestionHotel.UI.MVC.Controllers
                 await CargarOpcionesAsync(modelo);
 
                 ModelState.AddModelError(nameof(modelo.NumeroHabitacion), ex.Message);
+                return View(modelo);
+            }
+            catch(EntityNotFoundException ex)
+            {
+                await CargarOpcionesAsync(modelo);
+                ModelState.AddModelError(ex.NombrePropiedad, ex.Message);
                 return View(modelo);
             }
             catch (Exception)

@@ -9,6 +9,7 @@ namespace GestionHotel.Datos.Repositorios.Interfaces
         Task InsertarAsync(Piso piso);
         Task<bool> EditarAsync(Piso piso);
         Task<bool> EliminarAsync(int id);
+        Task<bool> ExisteAsync(int id);
         Task<bool> ExisteNumeroAsync(int numero);
     }
 }

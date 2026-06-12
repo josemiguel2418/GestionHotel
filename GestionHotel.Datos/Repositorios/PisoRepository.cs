@@ -2,6 +2,7 @@
 using GestionHotel.Datos.Repositorios.Interfaces;
 using GestionHotel.Entidades.Habitaciones;
 using Microsoft.EntityFrameworkCore;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace GestionHotel.Datos.Repositorios
 {
@@ -50,6 +51,11 @@ namespace GestionHotel.Datos.Repositorios
             _context.Pisos.Remove(piso);
             await _context.SaveChangesAsync();
             return true;
+        }
+
+        public async Task<bool> ExisteAsync(int id)
+        {
+            return await _context.Pisos.AnyAsync(p => p.Id == id);
         }
         public async Task<bool> ExisteNumeroAsync(int numero)
         {

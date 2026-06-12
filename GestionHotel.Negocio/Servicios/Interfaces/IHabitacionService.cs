@@ -8,5 +8,6 @@ namespace GestionHotel.Negocio.Servicios.Interfaces
         Task<HabitacionDTO> ObtenerPorIdAsync(int id);
         Task InsertarAsync(HabitacionCreacionDTO modeloCreacionDTO);
         Task EditarAsync(HabitacionEdicionDTO modeloEdicionDTO);
+        Task EliminarAsync(int id);
     }
 }

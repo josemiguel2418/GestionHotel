@@ -156,6 +156,48 @@ namespace GestionHotel.UI.MVC.Controllers
                 return View(modelo);
             }
         }
+
+        [HttpGet]
+        public async Task<IActionResult> Borrar(int id)
+        {
+            try
+            {
+                var habitacionDTO = await _habitacionService.ObtenerPorIdAsync(id);
+                var modelo = new HabitacionEliminacionViewModel
+                {
+                    Id = habitacionDTO.Id,
+                    NumeroHabitacion = habitacionDTO.NumeroHabitacion
+                };
+                return View(modelo);
+            }
+            catch (EntityNotFoundException ex)
+            {
+                return RedirectToAction("RecursoNoEncontrado", "Error", new { Mensaje = ex.Message });
+            }
+            catch (Exception)
+            {
+                return RedirectToAction("ErrorGeneral", "Error");
+            }
+        }
+        [HttpPost]
+        public async Task<IActionResult> BorrarHabitacion(int id)
+        {
+            try
+            {
+                await _habitacionService.EliminarAsync(id);
+                return RedirectToAction("Index");
+            }
+            catch (EntityNotFoundException ex)
+            {
+                return RedirectToAction("RecursoNoEncontrado", "Error", new { Mensaje = ex.Message });
+
+            }
+            catch (Exception)
+            {
+                return RedirectToAction("ErrorGeneral", "Error");
+            }
+        }
+
         private async Task CargarOpcionesAsync(ISeleccionHabitacionViewModel modelo)
         {
             var pisos = await _pisoService.ObtenerOpcionesAsync();

@@ -88,6 +88,74 @@ namespace GestionHotel.UI.MVC.Controllers
                 return View(modelo);
             }
         }
+
+        [HttpGet]
+        public async Task<IActionResult> Editar(int id)
+        {
+            try
+            {
+                var habitacionDTO = await _habitacionService.ObtenerPorIdParaEdicionAsync(id);
+                var modelo = new HabitacionEdicionViewModel
+                {
+                    Id = habitacionDTO.Id,
+                    NumeroHabitacion = habitacionDTO.NumeroHabitacion,
+                    PisoId = habitacionDTO.PisoId,
+                    TipoHabitacionId = habitacionDTO.TipoHabitacionId,
+
+                };
+
+                await CargarOpcionesAsync(modelo);
+                return View(modelo);
+            }
+            catch (EntityNotFoundException ex)
+            {
+                return RedirectToAction("RecursoNoEncontrado", "Error", new { Mensaje = ex.Message });
+            }
+            catch (Exception)
+            {
+                return RedirectToAction("ErrorGeneral", "Error");
+            }
+        }
+        [HttpPost]
+        public async Task<IActionResult> Editar(HabitacionEdicionViewModel modelo)
+        {
+            if (!ModelState.IsValid)
+            {
+                await CargarOpcionesAsync(modelo);
+                return View(modelo);
+            }
+            try
+            {
+                var habitacionDTO = new HabitacionEdicionDTO
+                {
+                    Id = modelo.Id,
+                    PisoId = modelo.PisoId,
+                    TipoHabitacionId = modelo.TipoHabitacionId,
+                    NumeroHabitacion = modelo.NumeroHabitacion
+                };
+                await _habitacionService.EditarAsync(habitacionDTO);
+                return RedirectToAction("Index");
+            }
+            catch (InvalidOperationException ex)
+            {
+                await CargarOpcionesAsync(modelo);
+                ModelState.AddModelError(nameof(modelo.NumeroHabitacion), ex.Message);
+                return View(modelo);
+            }
+            catch (EntityNotFoundException ex)
+            {
+                return RedirectToAction("RecursoNoEncontrado", "Error", new { Mensaje = ex.Message });
+            }
+            catch (Exception)
+            {
+                await CargarOpcionesAsync(modelo);
+                ModelState.AddModelError(
+                   string.Empty,
+                   "Ha ocurrido un error inesperado.");
+
+                return View(modelo);
+            }
+        }
         private async Task CargarOpcionesAsync(ISeleccionHabitacionViewModel modelo)
         {
             var pisos = await _pisoService.ObtenerOpcionesAsync();

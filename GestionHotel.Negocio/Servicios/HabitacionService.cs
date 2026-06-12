@@ -30,6 +30,21 @@ namespace GestionHotel.Negocio.Servicios
                 TipoHabitacion = h.TipoHabitacion.Nombre
             }).ToList();
         }
+        public async Task<HabitacionEdicionDTO> ObtenerPorIdParaEdicionAsync(int id)
+        {
+            var habitacionBD = await _habitacionRepository.ObtenerPorIdAsync(id);
+            if(habitacionBD is null)
+            {
+                throw new EntityNotFoundException($"No existe una habitación con Id {id}");
+            }
+            return new HabitacionEdicionDTO
+            {
+                Id = habitacionBD.Id,
+                NumeroHabitacion = habitacionBD.NumeroHabitacion,
+                PisoId = habitacionBD.PisoId,
+                TipoHabitacionId = habitacionBD.TipoHabitacionId
+            };
+        }
         public async Task InsertarAsync(HabitacionCreacionDTO modeloCreacionDTO)
         {
             if(await _habitacionRepository.ExisteNumeroHabitacionAsync(modeloCreacionDTO.NumeroHabitacion))
@@ -57,6 +72,35 @@ namespace GestionHotel.Negocio.Servicios
             };
             await _habitacionRepository.InsertarAsync(habitacion);
 
+        }
+        public async Task EditarAsync(HabitacionEdicionDTO modeloEdicionDTO)
+        {
+            var existeHabitacion = await _habitacionRepository.ExisteNumeroHabitacionAsync(modeloEdicionDTO.Id, modeloEdicionDTO.NumeroHabitacion);
+            if (existeHabitacion)
+            {
+                throw new InvalidOperationException("Ya existe una habitación con ese número.");
+            }
+            if (!await _pisoRepository.ExisteAsync(modeloEdicionDTO.PisoId))
+            {
+                throw new EntityNotFoundException(nameof(modeloEdicionDTO.PisoId), "El piso seleccionado no existe");
+            }
+
+            if (!await _tipoHabitacionRepository.ExisteAsync(modeloEdicionDTO.TipoHabitacionId))
+            {
+                throw new EntityNotFoundException(nameof(modeloEdicionDTO.TipoHabitacionId), "El tipo de habitación seleccionado no existe");
+            }
+            var habitacion = new Habitacion
+            {
+                Id = modeloEdicionDTO.Id,
+                NumeroHabitacion = modeloEdicionDTO.NumeroHabitacion,
+                PisoId = modeloEdicionDTO.PisoId,
+                TipoHabitacionId = modeloEdicionDTO.TipoHabitacionId
+            };
+            var resultado = await _habitacionRepository.EditarAsync(habitacion);
+            if (!resultado)
+            {
+                throw new EntityNotFoundException($"No se encontró la habitación con Id {modeloEdicionDTO.Id} para editar.");
+            }
         }
     }
 }

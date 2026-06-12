@@ -36,13 +36,8 @@ namespace GestionHotel.UI.MVC.Controllers
         [HttpGet]
         public async Task<IActionResult> Crear()
         {
-            var pisos = await _pisoService.ObtenerOpcionesAsync();
-            var tiposHabitaciones = await _tipoHabitacionService.ObtenerOpcionesAsync();
-            var modelo = new HabitacionCreacionViewModel
-            {
-                Pisos = pisos.Select(p => new SelectListItem { Text = p.Nombre, Value = p.Id.ToString() }),
-                TiposHabitaciones = tiposHabitaciones.Select(th=>new SelectListItem { Text=th.Nombre,Value=th.Id.ToString()})
-            };
+            var modelo = new HabitacionCreacionViewModel();
+            await CargarOpcionesAsync(modelo);
             return View(modelo);
         }
         [HttpPost]

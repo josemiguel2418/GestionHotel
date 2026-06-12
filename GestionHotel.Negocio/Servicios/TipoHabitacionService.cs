@@ -1,4 +1,5 @@
-﻿using GestionHotel.Datos.Repositorios.Interfaces;
+﻿using GestionHotel.Compartidos.Exceptions;
+using GestionHotel.Datos.Repositorios.Interfaces;
 using GestionHotel.Entidades.Habitaciones;
 using GestionHotel.Negocio.Dtos;
 using GestionHotel.Negocio.Servicios.Interfaces;
@@ -29,7 +30,7 @@ namespace GestionHotel.Negocio.Servicios
             var tipoHabitacionBD = await _tipoHabitacionRepository.ObtenerPorIdAsync(id);
             if (tipoHabitacionBD is null)
             {
-                throw new KeyNotFoundException($"No existe un tipo de habitación con Id {id}");
+                throw new EntityNotFoundException($"No existe un tipo de habitación con Id {id}");
             }
             return new TipoHabitacionDTO
             {
@@ -71,7 +72,7 @@ namespace GestionHotel.Negocio.Servicios
             var resultado = await _tipoHabitacionRepository.EditarAsync(tipoHabitacion);
             if (!resultado)
             {
-                throw new KeyNotFoundException($"No se encontró el tipo de habitación con Id {modeloEdicionDTO.Id} para editar.");
+                throw new EntityNotFoundException($"No se encontró el tipo de habitación con Id {modeloEdicionDTO.Id} para editar.");
             }
         }
         public async Task EliminarAsync(int id)
@@ -79,7 +80,7 @@ namespace GestionHotel.Negocio.Servicios
             var resultado = await _tipoHabitacionRepository.EliminarAsync(id);
             if (!resultado)
             {
-                throw new KeyNotFoundException($"No se encontró el tipo de habitación con Id {id} para eliminar.");
+                throw new EntityNotFoundException($"No se encontró el tipo de habitación con Id {id} para eliminar.");
             }
         }
         public async Task<List<OpcionDTO>> ObtenerOpcionesAsync()

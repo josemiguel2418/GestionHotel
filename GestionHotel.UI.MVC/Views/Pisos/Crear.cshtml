@@ -2,9 +2,9 @@
 @{
     ViewData["Title"] = "Crear piso";
 }
-<h1>Crear Piso</h1>
+<h1 class="titulo-tarjeta">Crear Piso</h1>
 
-<form asp-action="Crear" class="border shadow-sm p-3 mb-5 rounded">
+<form asp-action="Crear" class="border shadow p-3 mb-5">
     <div asp-validation-summary="ModelOnly" class="text-danger"></div>
     <div class="mb-3">
         <label asp-for="Numero" class="form-label"></label>
@@ -13,7 +13,7 @@
     </div>
     
     <button type="submit" class="btn btn-primary">Crear</button>
-    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    <a asp-action="Index" class="btn btn-danger">Cancelar</a>
 </form>
 @section Scripts{
     <partial name="_ValidationScriptsPartial" />

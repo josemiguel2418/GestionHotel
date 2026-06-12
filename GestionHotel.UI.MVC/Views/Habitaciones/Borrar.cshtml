@@ -2,10 +2,12 @@
 @{
     ViewData["Title"] = "Borrar Habitación";
 }
-<h3>¿Estás seguro que deseas borrar la habitación numero @Model.NumeroHabitacion?</h3>
-
-<form asp-action="BorrarHabitacion">
-    <input type="hidden" asp-for="Id" />
-    <button type="submit" class="btn btn-danger">Borrar</button>
-    <a class="btn btn-secondary" asp-action="Index">Cancelar</a>
-</form>
+<h1 class="titulo-tarjeta">Habitación</h1>
+<div class="border shadow p-3 mb-5">
+    <h4 class="mb-2 mt-0">¿Estás seguro que deseas borrar la habitación numero @Model.NumeroHabitacion?</h4>
+    <form asp-action="BorrarHabitacion">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-danger">Borrar</button>
+        <a class="btn btn-secondary" asp-action="Index">Cancelar</a>
+    </form>
+</div>

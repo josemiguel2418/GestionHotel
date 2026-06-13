@@ -3,6 +3,7 @@ using GestionHotel.Datos.Users;
 using GestionHotel.Negocio.Dtos;
 using GestionHotel.Negocio.Servicios.Interfaces;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 
 namespace GestionHotel.Negocio.Servicios
 {
@@ -13,6 +14,18 @@ namespace GestionHotel.Negocio.Servicios
         public UsuarioService(UserManager<ApplicationUser> userManager)
         {
             _userManager = userManager;
+        }
+
+        public async Task<List<UsuarioDetalleDTO>> ObtenerTodosAsync()
+        {
+            var usuarios = await _userManager.Users.ToListAsync();
+            var listaUsuariosDTO = new List<UsuarioDetalleDTO>();
+            foreach (var usuario in usuarios)
+            {
+                var roles = await _userManager.GetRolesAsync(usuario);
+                listaUsuariosDTO.Add(new UsuarioDetalleDTO { Id = usuario.Id,Email = usuario.Email!,Roles = roles.ToList()});
+            }
+            return listaUsuariosDTO;
         }
         public async Task Registrar(UsuarioCreacionDTO modeloCreacionDTO,string usuarioCreacionId)
         {

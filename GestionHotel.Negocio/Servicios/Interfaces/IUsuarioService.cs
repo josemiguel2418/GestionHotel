@@ -8,5 +8,6 @@ namespace GestionHotel.Negocio.Servicios.Interfaces
     public interface IUsuarioService
     {
         Task Registrar(UsuarioCreacionDTO modeloCreacionDTO, string usuarioCreacionId);
+        Task<List<UsuarioDetalleDTO>> ObtenerTodosAsync();
     }
 }

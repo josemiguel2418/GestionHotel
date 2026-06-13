@@ -1,0 +1,54 @@
+﻿@model List<UsuarioDetalleViewModel>
+@{
+    ViewData["Title"] = "Índice de usuarios";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<h1 class="titulo-tarjeta">Usuarios</h1>
+<div class="border shadow p-3 mb-5">
+    <a class="btn btn-primary fw-bold mb-4" asp-action="Registro">Nuevo Usuario</a>
+    @if (Model.Count > 0)
+    {
+        <table class="table table-striped shadow-sm p-3 mb-4 border">
+            <thead>
+                <tr>
+                    <th scope="col">Email</th>
+                    <th scope="col">Roles</th>
+                    <th scope="col">Administración</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var usuario in Model)
+                {
+                    <tr>
+                        <td>@usuario.Email</td>
+                        <td>
+                            @foreach (var rol in usuario.Roles)
+                            {
+                                <span class="badge bg-info">@rol</span>
+                            }
+                          
+                        </td>
+                        <td>
+                            <div class="dropdown">
+                                <button class="btn btn-secondary btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    Ajustes
+                                </button>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" asp-action="Editar" asp-route-id="@usuario.Id"><i class="bi bi-pencil me-2"></i>Editar usuario</a></li>
+                                    <li><a class="dropdown-item" asp-action="AsignarRol" asp-route-id="@usuario.Id"><i class="bi bi-shield-check me-2"></i>Gestionar roles</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item text-danger" asp-action="Eliminar" asp-route-id="@usuario.Id"><i class="bi bi-trash me-2"></i>Eliminar usuario</a></li>
+                                </ul>
+                            </div>
+                        </td>
+                    </tr>
+                }
+                
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <h4>No hay usuarios registrados</h4>
+    }
+</div>

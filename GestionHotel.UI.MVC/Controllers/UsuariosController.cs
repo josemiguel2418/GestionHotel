@@ -20,6 +20,18 @@ namespace GestionHotel.UI.MVC.Controllers
             _usuarioService = usuarioService;
             _signInManager = signInManager;
         }
+        [HttpGet]
+        public async Task<IActionResult> Index()
+        {
+            var usuarios = await _usuarioService.ObtenerTodosAsync();
+            var usuariosViewModel = usuarios.Select(u => new UsuarioDetalleViewModel
+            {
+                Email = u.Email,
+                Id = u.Id,
+                Roles = u.Roles,
+            }).ToList();
+            return View(usuariosViewModel);
+        }
 
         [HttpGet]
         public IActionResult Registro()

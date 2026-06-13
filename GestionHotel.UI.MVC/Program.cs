@@ -17,6 +17,7 @@ builder.Services.AddScoped<ITipoHabitacionRepository, TipoHabitacionRepository>(
 builder.Services.AddScoped<ITipoHabitacionService, TipoHabitacionService>();
 builder.Services.AddScoped<IHabitacionRepository, HabitacionRepository>();
 builder.Services.AddScoped<IHabitacionService, HabitacionService>();
+builder.Services.AddScoped<IUsuarioService, UsuarioService>();
 
 var politicaAutorizacion = new AuthorizationPolicyBuilder()
                             .RequireAuthenticatedUser()

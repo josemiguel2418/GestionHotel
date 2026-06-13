@@ -4,6 +4,7 @@ using GestionHotel.Entidades.Habitaciones;
 using GestionHotel.Negocio.Dtos;
 using GestionHotel.Negocio.Servicios.Interfaces;
 using GestionHotel.Compartidos.Exceptions;
+using GestionHotel.Compartidos.Enums;
 
 namespace GestionHotel.Negocio.Servicios
 {
@@ -55,7 +56,7 @@ namespace GestionHotel.Negocio.Servicios
             {
                 throw new InvalidOperationException("Ya existe una habitación con ese número.");
             }
-            // refactorizar
+            
 
             if (!await _pisoRepository.ExisteAsync(modeloCreacionDTO.PisoId))
             {
@@ -70,7 +71,7 @@ namespace GestionHotel.Negocio.Servicios
             var habitacion = new Habitacion 
             { 
                 NumeroHabitacion = modeloCreacionDTO.NumeroHabitacion,
-                EstadoHabitacionId = 1,//disponible
+                EstadoHabitacionId = (int)EstadoHabitacionEnum.Disponible,
                 PisoId = modeloCreacionDTO.PisoId,
                 TipoHabitacionId = modeloCreacionDTO.TipoHabitacionId
             };

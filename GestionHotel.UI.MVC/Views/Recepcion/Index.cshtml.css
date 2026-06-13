@@ -1,0 +1,16 @@
+﻿.tarjeta-habitacion {
+    min-width: 240px !important;
+    transition: transform 0.2s;
+}
+
+.tarjeta-habitacion:hover {
+    transform: scale(1.03);
+}
+
+.icono{
+    font-size:3rem;
+}
+
+.datos-habitacion > p{
+    margin-bottom:0.5rem;
+}

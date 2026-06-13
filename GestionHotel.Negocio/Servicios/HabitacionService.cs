@@ -27,7 +27,9 @@ namespace GestionHotel.Negocio.Servicios
                 Id = h.Id,
                 NumeroHabitacion = h.NumeroHabitacion,
                 NumeroPiso = h.Piso.Numero,
-                TipoHabitacion = h.TipoHabitacion.Nombre
+                TipoHabitacion = h.TipoHabitacion.Nombre,
+                EstadoHabitacion = h.EstadoHabitacion.Nombre,
+                EstadoHabitacionId = h.EstadoHabitacionId,
             }).ToList();
         }
         

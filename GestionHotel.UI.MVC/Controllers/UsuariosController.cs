@@ -1,48 +1,64 @@
-﻿using GestionHotel.Datos.Users;
+﻿using GestionHotel.Compartidos.Exceptions;
+using GestionHotel.Datos.Users;
+using GestionHotel.Negocio.Dtos;
+using GestionHotel.Negocio.Servicios.Interfaces;
 using GestionHotel.UI.MVC.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using System.Security.Claims;
 
 namespace GestionHotel.UI.MVC.Controllers
 {
     public class UsuariosController : Controller
     {
-        private readonly UserManager<ApplicationUser> _userManager;
+        private readonly IUsuarioService _usuarioService;
         private readonly SignInManager<ApplicationUser> _signInManager;
 
-        public UsuariosController(UserManager<ApplicationUser> userManager,SignInManager<ApplicationUser> signInManager)
+        public UsuariosController(IUsuarioService usuarioService,SignInManager<ApplicationUser> signInManager)
         {
-            _userManager = userManager;
+            _usuarioService = usuarioService;
             _signInManager = signInManager;
         }
+
         [HttpGet]
-        [AllowAnonymous]
         public IActionResult Registro()
         {
             return View();
         }
         [HttpPost]
-        [AllowAnonymous]
         public async Task<IActionResult> Registro(UsuarioCreacionViewModel modelo)
         {
             if (!ModelState.IsValid)
             {
                 return View(modelo);
             }
-            var usuario = new ApplicationUser { UserName = modelo.Email, Email = modelo.Email };
-            var resultado = await _userManager.CreateAsync(usuario, modelo.Password);
-            if (resultado.Succeeded)
+            try
             {
-                await _signInManager.SignInAsync(usuario, isPersistent: false);
-                return RedirectToAction("Index", "Recepcion");
-            }
-            else
-            {
-                foreach (var error in resultado.Errors)
+                var usuarioDTO = new UsuarioCreacionDTO
                 {
-                    ModelState.AddModelError(string.Empty, error.Description);
+                    Email = modelo.Email,
+                    Password = modelo.Password,
+                    UserName = modelo.Email
+                };
+                var usuarioAutenticadoId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+                await _usuarioService.Registrar(usuarioDTO,usuarioAutenticadoId!);
+                return RedirectToAction("Index");
+            }
+            catch (ValidationException ex)
+            {
+                foreach(var error in ex.Errores)
+                {
+                    ModelState.AddModelError(string.Empty, error);
                 }
+                return View(modelo);
+            }
+            catch (Exception)
+            {
+                ModelState.AddModelError(
+                    string.Empty,
+                    "Ha ocurrido un error inesperado.");
+
                 return View(modelo);
             }
         }

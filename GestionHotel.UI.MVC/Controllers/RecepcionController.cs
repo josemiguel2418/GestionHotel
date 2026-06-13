@@ -5,7 +5,6 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace GestionHotel.UI.MVC.Controllers
 {
-    [Authorize]
     public class RecepcionController : Controller
     {
         private readonly IHabitacionService _habitacionService;

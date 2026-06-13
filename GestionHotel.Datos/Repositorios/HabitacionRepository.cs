@@ -20,6 +20,7 @@ namespace GestionHotel.Datos.Repositorios
                 Include(h=>h.Piso).
                 Include(h=>h.EstadoHabitacion).
                 Include(h=>h.TipoHabitacion).
+                OrderBy(h=>h.NumeroHabitacion).
                 ToListAsync();
         }
         public async Task<Habitacion?> ObtenerPorIdAsync(int id)

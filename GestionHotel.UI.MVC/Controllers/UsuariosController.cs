@@ -1,4 +1,5 @@
-﻿using GestionHotel.UI.MVC.Models;
+﻿using GestionHotel.Datos.Users;
+using GestionHotel.UI.MVC.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -7,10 +8,10 @@ namespace GestionHotel.UI.MVC.Controllers
 {
     public class UsuariosController : Controller
     {
-        private readonly UserManager<IdentityUser> _userManager;
-        private readonly SignInManager<IdentityUser> _signInManager;
+        private readonly UserManager<ApplicationUser> _userManager;
+        private readonly SignInManager<ApplicationUser> _signInManager;
 
-        public UsuariosController(UserManager<IdentityUser> userManager,SignInManager<IdentityUser> signInManager)
+        public UsuariosController(UserManager<ApplicationUser> userManager,SignInManager<ApplicationUser> signInManager)
         {
             _userManager = userManager;
             _signInManager = signInManager;
@@ -29,7 +30,7 @@ namespace GestionHotel.UI.MVC.Controllers
             {
                 return View(modelo);
             }
-            var usuario = new IdentityUser { UserName = modelo.Email, Email = modelo.Email };
+            var usuario = new ApplicationUser { UserName = modelo.Email, Email = modelo.Email };
             var resultado = await _userManager.CreateAsync(usuario, modelo.Password);
             if (resultado.Succeeded)
             {

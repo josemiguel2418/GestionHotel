@@ -1,9 +1,6 @@
 ﻿using Microsoft.AspNetCore.Identity;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
-namespace GestionHotel.Datos.ApplicationUser
+namespace GestionHotel.Datos.Users
 {
     public class ApplicationUser : IdentityUser
     {
@@ -20,5 +17,6 @@ namespace GestionHotel.Datos.ApplicationUser
         public DateTime? FechaDesactivacion { get; set; }
 
         public string? UsuarioDesactivacionId { get; set; }
+        public bool DebeCambiarPassword { get; set; }
     }
 }

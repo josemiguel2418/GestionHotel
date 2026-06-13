@@ -1,3 +1,4 @@
+using GestionHotel.Datos.Users;
 using GestionHotel.Datos.DataContext;
 using GestionHotel.Datos.Repositorios;
 using GestionHotel.Datos.Repositorios.Interfaces;
@@ -28,7 +29,7 @@ builder.Services.AddControllersWithViews(opciones =>
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(connectionString));
-builder.Services.AddIdentity<IdentityUser, IdentityRole>(opciones =>
+builder.Services.AddIdentity<ApplicationUser, IdentityRole>(opciones =>
 {
     opciones.SignIn.RequireConfirmedAccount = false;
 }).AddEntityFrameworkStores<ApplicationDbContext>()

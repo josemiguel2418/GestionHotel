@@ -1,10 +1,11 @@
-﻿using GestionHotel.Entidades.Habitaciones;
+﻿using GestionHotel.Datos.Users;
+using GestionHotel.Entidades.Habitaciones;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
 namespace GestionHotel.Datos.DataContext
 {
-    public class ApplicationDbContext : IdentityDbContext
+    public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
     {
         public ApplicationDbContext(DbContextOptions options) : base(options)
         {

@@ -50,6 +50,30 @@ namespace GestionHotel.Negocio.Servicios
                 throw new ValidationException(errores);
             }
         }
+
+        public async Task EditarAsync(UsuarioEdicionDTO modeloEdicionDTO,string usuarioEdicionId)
+        {
+            var usuarioDB = await _userManager.FindByIdAsync(modeloEdicionDTO.Id);
+            if(usuarioDB is null)
+            {
+                throw new EntityNotFoundException($"No se encontró el usuario con Id {modeloEdicionDTO.Id} para eliminar.");
+            }
+            usuarioDB.Email = modeloEdicionDTO.Email;
+            usuarioDB.NormalizedEmail = _userManager.NormalizeEmail(modeloEdicionDTO.Email);
+            usuarioDB.UserName = modeloEdicionDTO.Email;
+            usuarioDB.NormalizedUserName = _userManager.NormalizeName(modeloEdicionDTO.Email);
+            usuarioDB.UsuarioModificacionId = usuarioEdicionId;
+            usuarioDB.FechaModificacion = DateTime.UtcNow;
+
+            var resultado = await _userManager.UpdateAsync(usuarioDB);
+
+            if (!resultado.Succeeded)
+            {
+                var errores = resultado.Errors.Select(e => e.Description);
+                throw new ValidationException(errores);
+            }
+
+        }
         public async Task BorrarAsync(string id,string usuarioDesactivacionId)
         {
             var resultado = await _applicationUserRepository.DesactivarUsuarioAsync(id, usuarioDesactivacionId);

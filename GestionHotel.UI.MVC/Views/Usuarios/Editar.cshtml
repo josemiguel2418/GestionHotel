@@ -1,0 +1,23 @@
+﻿@model UsuarioEdicionViewModel
+@{
+    ViewData["Title"] = "Editar usuarios";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1 class="titulo-tarjeta">Editar Usuario</h1>
+
+<form asp-action="Editar" class="border shadow p-3 mb-5">
+    <input type="hidden" asp-for="Id"/>
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="Email" class="form-label"></label>
+        <input asp-for="Email" class="form-control">
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Editar</button>
+    <a asp-action="Index" class="btn btn-danger">Cancelar</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

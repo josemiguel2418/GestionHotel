@@ -104,6 +104,60 @@ namespace GestionHotel.UI.MVC.Controllers
         }
 
         [HttpGet]
+        public async Task<IActionResult> Editar(string id)
+        {
+            try
+            {
+                var usuarioDTO = await _usuarioService.ObtenerPorIdAsync(id);
+                var modelo = new UsuarioEdicionViewModel { Email = usuarioDTO.Email, Id = usuarioDTO.Id };
+                return View(modelo);
+            }
+            catch (EntityNotFoundException ex)
+            {
+                return RedirectToAction("RecursoNoEncontrado", "Error", new { Mensaje = ex.Message });
+            }
+            catch (Exception)
+            {
+                return RedirectToAction("ErrorGeneral", "Error");
+            }
+        }
+        [HttpPost]
+        public async Task<IActionResult> Editar(UsuarioEdicionViewModel modelo)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(modelo);
+            }
+            try
+            {
+                var usuarioDTO = new UsuarioEdicionDTO { Email = modelo.Email,Id=modelo.Id };
+                var usuarioAutenticadoId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+                await _usuarioService.EditarAsync(usuarioDTO,usuarioAutenticadoId!);
+                return RedirectToAction("Index");
+            }
+            catch (EntityNotFoundException ex)
+            {
+                return RedirectToAction("RecursoNoEncontrado", "Error", new { Mensaje = ex.Message });
+            }
+            catch (ValidationException ex)
+            {
+                foreach (var error in ex.Errores)
+                {
+                    ModelState.AddModelError(string.Empty, error);
+                }
+                return View(modelo);
+            }
+            catch (Exception)
+            {
+                ModelState.AddModelError(
+                    string.Empty,
+                    "Ha ocurrido un error inesperado.");
+
+                return View(modelo);
+            }
+        }
+
+        [HttpGet]
         public async Task<IActionResult> Borrar(string id)
         {
             try

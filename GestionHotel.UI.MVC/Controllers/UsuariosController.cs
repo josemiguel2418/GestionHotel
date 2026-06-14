@@ -15,7 +15,7 @@ namespace GestionHotel.UI.MVC.Controllers
         private readonly IUsuarioService _usuarioService;
         private readonly SignInManager<ApplicationUser> _signInManager;
 
-        public UsuariosController(IUsuarioService usuarioService,SignInManager<ApplicationUser> signInManager)
+        public UsuariosController(IUsuarioService usuarioService, SignInManager<ApplicationUser> signInManager)
         {
             _usuarioService = usuarioService;
             _signInManager = signInManager;
@@ -54,12 +54,12 @@ namespace GestionHotel.UI.MVC.Controllers
                     UserName = modelo.Email
                 };
                 var usuarioAutenticadoId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-                await _usuarioService.Registrar(usuarioDTO,usuarioAutenticadoId!);
+                await _usuarioService.Registrar(usuarioDTO, usuarioAutenticadoId!);
                 return RedirectToAction("Index");
             }
             catch (ValidationException ex)
             {
-                foreach(var error in ex.Errores)
+                foreach (var error in ex.Errores)
                 {
                     ModelState.AddModelError(string.Empty, error);
                 }
@@ -89,7 +89,7 @@ namespace GestionHotel.UI.MVC.Controllers
             {
                 return View(modelo);
             }
-            
+
             var resultado = await _signInManager.PasswordSignInAsync(modelo.Email,
                            modelo.Password, modelo.Recuerdame, lockoutOnFailure: false);
             if (resultado.Succeeded)
@@ -102,6 +102,44 @@ namespace GestionHotel.UI.MVC.Controllers
                 return View(modelo);
             }
         }
+
+        [HttpGet]
+        public async Task<IActionResult> Borrar(string id)
+        {
+            try
+            {
+                var usuarioDTO = await _usuarioService.ObtenerPorIdAsync(id);
+                var modelo = new UsuarioEliminacionViewModel { Email = usuarioDTO.Email, Id = usuarioDTO.Id };
+                return View(modelo);
+            }
+            catch (EntityNotFoundException ex)
+            {
+                return RedirectToAction("RecursoNoEncontrado", "Error", new { Mensaje = ex.Message });
+            }
+            catch (Exception)
+            {
+                return RedirectToAction("ErrorGeneral", "Error");
+            }
+        }
+        [HttpPost]
+        public async Task<IActionResult> BorrarUsuario(string id)
+        {
+            try
+            {
+                var usuarioAutenticadoId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+                await _usuarioService.BorrarAsync(id, usuarioAutenticadoId!);
+                return RedirectToAction("Index");
+            }
+            catch (EntityNotFoundException ex)
+            {
+                return RedirectToAction("RecursoNoEncontrado", "Error", new { Mensaje = ex.Message });
+            }
+            catch (Exception)
+            {
+                return RedirectToAction("ErrorGeneral", "Error");
+            }
+        }
+
         [HttpPost]
         public async Task<IActionResult> Logout()
         {

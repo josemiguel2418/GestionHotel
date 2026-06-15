@@ -82,5 +82,10 @@ namespace GestionHotel.Negocio.Servicios
                 throw new EntityNotFoundException($"No se encontró el usuario con Id {id} para eliminar.");
             }
         }
+        public async Task<bool> PuedeIniciarSesion(string email)
+        {
+            var usuarioDB = await _userManager.FindByEmailAsync(email);
+            return usuarioDB is not null && usuarioDB.Activo;
+        }
     }
 }

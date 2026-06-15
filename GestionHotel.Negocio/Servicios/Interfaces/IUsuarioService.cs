@@ -12,5 +12,6 @@ namespace GestionHotel.Negocio.Servicios.Interfaces
         Task<UsuarioDTO> ObtenerPorIdAsync(string id);
         Task BorrarAsync(string id, string usuarioDesactivacionId);
         Task EditarAsync(UsuarioEdicionDTO modeloEdicionDTO, string usuarioEdicionId);
+        Task<bool> PuedeIniciarSesion(string email);
     }
 }

@@ -89,7 +89,11 @@ namespace GestionHotel.UI.MVC.Controllers
             {
                 return View(modelo);
             }
-
+            if(!await _usuarioService.PuedeIniciarSesion(modelo.Email))
+            {
+                ModelState.AddModelError(string.Empty, "Email o password incorrecto.");
+                return View(modelo);
+            }
             var resultado = await _signInManager.PasswordSignInAsync(modelo.Email,
                            modelo.Password, modelo.Recuerdame, lockoutOnFailure: false);
             if (resultado.Succeeded)

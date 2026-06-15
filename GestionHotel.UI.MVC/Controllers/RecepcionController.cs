@@ -1,6 +1,5 @@
 ﻿using GestionHotel.Negocio.Servicios.Interfaces;
 using GestionHotel.UI.MVC.Models;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GestionHotel.UI.MVC.Controllers

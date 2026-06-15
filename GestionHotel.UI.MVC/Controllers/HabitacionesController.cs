@@ -1,12 +1,15 @@
-﻿using GestionHotel.Compartidos.Exceptions;
+﻿using GestionHotel.Compartidos.Constants;
+using GestionHotel.Compartidos.Exceptions;
 using GestionHotel.Negocio.Dtos;
 using GestionHotel.Negocio.Servicios.Interfaces;
 using GestionHotel.UI.MVC.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace GestionHotel.UI.MVC.Controllers
 {
+    [Authorize(Roles = Roles.Administrador)]
     public class HabitacionesController : Controller
     {
         private readonly IHabitacionService _habitacionService;

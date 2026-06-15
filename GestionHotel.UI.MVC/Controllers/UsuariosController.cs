@@ -1,4 +1,5 @@
-﻿using GestionHotel.Compartidos.Exceptions;
+﻿using GestionHotel.Compartidos.Constants;
+using GestionHotel.Compartidos.Exceptions;
 using GestionHotel.Datos.Users;
 using GestionHotel.Negocio.Dtos;
 using GestionHotel.Negocio.Servicios.Interfaces;
@@ -21,6 +22,7 @@ namespace GestionHotel.UI.MVC.Controllers
             _signInManager = signInManager;
         }
         [HttpGet]
+        [Authorize(Roles = Roles.Administrador)]
         public async Task<IActionResult> Index()
         {
             var usuarios = await _usuarioService.ObtenerTodosAsync();
@@ -34,11 +36,13 @@ namespace GestionHotel.UI.MVC.Controllers
         }
 
         [HttpGet]
+        [Authorize(Roles = Roles.Administrador)]
         public IActionResult Registro()
         {
             return View();
         }
         [HttpPost]
+        [Authorize(Roles = Roles.Administrador)]
         public async Task<IActionResult> Registro(UsuarioCreacionViewModel modelo)
         {
             if (!ModelState.IsValid)
@@ -108,6 +112,7 @@ namespace GestionHotel.UI.MVC.Controllers
         }
 
         [HttpGet]
+        [Authorize(Roles = Roles.Administrador)]
         public async Task<IActionResult> Editar(string id)
         {
             try
@@ -126,6 +131,7 @@ namespace GestionHotel.UI.MVC.Controllers
             }
         }
         [HttpPost]
+        [Authorize(Roles = Roles.Administrador)]
         public async Task<IActionResult> Editar(UsuarioEdicionViewModel modelo)
         {
             if (!ModelState.IsValid)
@@ -162,6 +168,7 @@ namespace GestionHotel.UI.MVC.Controllers
         }
 
         [HttpGet]
+        [Authorize(Roles = Roles.Administrador)]
         public async Task<IActionResult> Borrar(string id)
         {
             try
@@ -180,6 +187,7 @@ namespace GestionHotel.UI.MVC.Controllers
             }
         }
         [HttpPost]
+        [Authorize(Roles = Roles.Administrador)]
         public async Task<IActionResult> BorrarUsuario(string id)
         {
             try

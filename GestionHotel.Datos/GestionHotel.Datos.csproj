@@ -17,6 +17,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\GestionHotel.Entidades\GestionHotel.Entidades.csproj" />
+    <ProjectReference Include="..\Shared\GestionHotel.Compartidos.csproj" />
   </ItemGroup>
 
 </Project>

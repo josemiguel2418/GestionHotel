@@ -31,7 +31,11 @@ builder.Services.AddControllersWithViews(opciones =>
 });
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
-    options.UseSqlServer(connectionString));
+{
+    var serviceProvider =
+    options.UseSqlServer(connectionString);
+
+});
 builder.Services.AddIdentity<ApplicationUser, IdentityRole>(opciones =>
 {
     opciones.SignIn.RequireConfirmedAccount = false;
@@ -45,6 +49,11 @@ builder.Services.ConfigureApplicationCookie(options =>
 });
 
 var app = builder.Build();
+using (var scope = app.Services.CreateScope())
+{
+    var servicios = scope.ServiceProvider;
+    await Seeding.SeedRolesYUsuarioAdminAsync(servicios);
+}
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())

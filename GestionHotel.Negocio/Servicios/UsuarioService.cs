@@ -21,7 +21,7 @@ namespace GestionHotel.Negocio.Servicios
 
         public async Task<List<UsuarioDetalleDTO>> ObtenerTodosAsync()
         {
-            var usuarios = await _userManager.Users.ToListAsync();
+            var usuarios = await _userManager.Users.Where(u=>u.Activo).ToListAsync();
             var listaUsuariosDTO = new List<UsuarioDetalleDTO>();
             foreach (var usuario in usuarios)
             {

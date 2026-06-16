@@ -1,0 +1,26 @@
+﻿@model RolUsuarioViewModel
+@{
+    ViewData["Title"] = "Gestionar rol";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+}
+
+<h1 class="titulo-tarjeta">Rol del Usuario @Model.Email</h1>
+
+<form asp-action="AsignarRol" class="border shadow p-3 mb-5">
+    <input type="hidden" asp-for="UsuarioId" />
+    <input type="hidden" asp-for="Email" />
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="RolId" class="form-label"></label>
+        <select asp-for="RolId" asp-items="Model.Roles" class="form-select"></select>
+        <span asp-validation-for="RolId" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Confirmar</button>
+    <a asp-action="Index" class="btn btn-danger">Cancelar</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+

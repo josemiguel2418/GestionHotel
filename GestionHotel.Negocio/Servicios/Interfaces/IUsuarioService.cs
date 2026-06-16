@@ -13,5 +13,8 @@ namespace GestionHotel.Negocio.Servicios.Interfaces
         Task BorrarAsync(string id, string usuarioDesactivacionId);
         Task EditarAsync(UsuarioEdicionDTO modeloEdicionDTO, string usuarioEdicionId);
         Task<bool> PuedeIniciarSesion(string email);
+        Task<List<RolDTO>> ObtenerRolesAsync();
+        Task<string?> ObtenerRolUsuarioIdAsync(string usuarioId);
+        Task CambiarRol(RolUsuarioAsignacionDTO modelo);
     }
 }

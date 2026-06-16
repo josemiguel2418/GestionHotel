@@ -7,6 +7,7 @@ using GestionHotel.UI.MVC.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using System.Security.Claims;
 
 namespace GestionHotel.UI.MVC.Controllers
@@ -93,7 +94,7 @@ namespace GestionHotel.UI.MVC.Controllers
             {
                 return View(modelo);
             }
-            if(!await _usuarioService.PuedeIniciarSesion(modelo.Email))
+            if (!await _usuarioService.PuedeIniciarSesion(modelo.Email))
             {
                 ModelState.AddModelError(string.Empty, "Email o password incorrecto.");
                 return View(modelo);
@@ -140,9 +141,9 @@ namespace GestionHotel.UI.MVC.Controllers
             }
             try
             {
-                var usuarioDTO = new UsuarioEdicionDTO { Email = modelo.Email,Id=modelo.Id };
+                var usuarioDTO = new UsuarioEdicionDTO { Email = modelo.Email, Id = modelo.Id };
                 var usuarioAutenticadoId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-                await _usuarioService.EditarAsync(usuarioDTO,usuarioAutenticadoId!);
+                await _usuarioService.EditarAsync(usuarioDTO, usuarioAutenticadoId!);
                 return RedirectToAction("Index");
             }
             catch (EntityNotFoundException ex)
@@ -204,6 +205,81 @@ namespace GestionHotel.UI.MVC.Controllers
             {
                 return RedirectToAction("ErrorGeneral", "Error");
             }
+        }
+
+        [HttpGet]
+        [Authorize(Roles = Roles.Administrador)]
+        public async Task<IActionResult> AsignarRol(string id)
+        {
+            try
+            {
+                var usuarioDTO = await _usuarioService.ObtenerPorIdAsync(id);
+                var rolesDTO = await _usuarioService.ObtenerRolesAsync();
+                var rolUsuarioId = await _usuarioService.ObtenerRolUsuarioIdAsync(id);
+                var rolesViewModel = rolesDTO.Select(r=>new SelectListItem { Text=r.Nombre,Value=r.Id}).ToList();
+
+                var modelo = new RolUsuarioViewModel { Email = usuarioDTO.Email, UsuarioId = usuarioDTO.Id,RolId=rolUsuarioId ?? ""};
+                modelo.Roles = rolesViewModel;
+                return View(modelo);
+            }
+            catch (EntityNotFoundException ex)
+            {
+                return RedirectToAction("RecursoNoEncontrado", "Error", new { Mensaje = ex.Message });
+            }
+            catch (Exception)
+            {
+                return RedirectToAction("ErrorGeneral", "Error");
+            }
+        }
+        [HttpPost]
+        [Authorize(Roles = Roles.Administrador)]
+        public async Task<IActionResult> AsignarRol(RolUsuarioViewModel modelo)
+        {
+            if (!ModelState.IsValid)
+            {
+                await CargarRolesAsync(modelo);
+                return View(modelo);
+            }
+
+            try
+            {
+                var usuarioAsignacionId = User.FindFirstValue(ClaimTypes.NameIdentifier)!;
+                var modeloDTO = new RolUsuarioAsignacionDTO { RolId = modelo.RolId, UsuarioAsignacionId = usuarioAsignacionId, UsuarioId = modelo.UsuarioId };
+                await _usuarioService.CambiarRol(modeloDTO);
+                return RedirectToAction("Index");
+            }
+            catch (ValidationException ex)
+            {
+                await CargarRolesAsync(modelo);
+                foreach (var error in ex.Errores) 
+                { 
+                    ModelState.AddModelError(string.Empty, error); 
+                }
+                return View(modelo);
+            }
+            catch (EntityNotFoundException ex)
+            {
+                return RedirectToAction("RecursoNoEncontrado", "Error", new { Mensaje = ex.Message });
+            }
+            catch (Exception)
+            {
+                await CargarRolesAsync(modelo);
+                ModelState.AddModelError(
+                    string.Empty,
+                    "Ha ocurrido un error inesperado.");
+                return View(modelo);
+
+            }
+        }
+
+        private async Task CargarRolesAsync(RolUsuarioViewModel modelo)
+        {
+            modelo.Roles = (await _usuarioService.ObtenerRolesAsync())
+                .Select(r => new SelectListItem
+                {
+                    Text = r.Nombre,
+                    Value = r.Id
+                });
         }
 
         [HttpPost]

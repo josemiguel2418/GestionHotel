@@ -13,6 +13,10 @@ namespace GestionHotel.UI.MVC.Controllers
             };
             return View(modelo);
         }
+        public IActionResult AccesoDenegado()
+        {
+            return View();
+        }
         public IActionResult ErrorGeneral()
         {
             return View();

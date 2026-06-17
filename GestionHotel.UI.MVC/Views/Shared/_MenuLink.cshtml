@@ -32,10 +32,10 @@
     <a class="@estaActivo("Reportes")" href="#"><i class="bi bi-graph-up"></i>Reportes</a>
     <a class="@estaActivo("Usuarios")" asp-controller="Usuarios" asp-action="Index"><i class="bi bi-person-vcard-fill"></i>Usuarios</a>   
 }
-
+<a class="@estaActivo("Perfiles")" href="#"><i class="bi bi-person-fill"></i>Mi Perfil</a>
 <form asp-controller="Usuarios" asp-action="Logout">
     <button type="submit" class="btn-logout">
         <i class="bi bi-door-open"></i>Salir
     </button>
 </form>
-<small>jose@gmail.com</small>
+<small>@User.Identity!.Name</small>

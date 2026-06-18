@@ -28,6 +28,63 @@ namespace GestionHotel.UI.MVC.Controllers
             var modelo = new PerfilViewModel { Email = perfilDTO.Email, Rol = perfilDTO.Rol };
             return View(modelo);
         }
+
+        [HttpGet]
+        public async Task<IActionResult> Editar()
+        {
+            try
+            {
+                var usuarioAutenticadoId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+                var usuarioDTO = await _usuarioService.ObtenerPorIdAsync(usuarioAutenticadoId!);
+                var modelo = new PerfilEdicionViewModel { Email = usuarioDTO.Email };
+                return View(modelo);
+            }
+            catch (EntityNotFoundException ex)
+            {
+                return RedirectToAction("RecursoNoEncontrado", "Error", new { Mensaje = ex.Message });
+            }
+            catch (Exception)
+            {
+                return RedirectToAction("ErrorGeneral", "Error");
+            }
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Editar(PerfilEdicionViewModel modelo)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(modelo);
+            }
+            try
+            {
+                var usuarioAutenticadoId = User.FindFirstValue(ClaimTypes.NameIdentifier)!;
+                var usuarioDTO = new UsuarioEdicionDTO { Email = modelo.Email, Id = usuarioAutenticadoId };
+                await _usuarioService.EditarAsync(usuarioDTO, usuarioAutenticadoId);
+                return RedirectToAction("Index");
+            }
+            catch (EntityNotFoundException ex)
+            {
+                return RedirectToAction("RecursoNoEncontrado", "Error", new { Mensaje = ex.Message });
+            }
+            catch (ValidationException ex)
+            {
+                foreach (var error in ex.Errores)
+                {
+                    ModelState.AddModelError(string.Empty, error);
+                }
+                return View(modelo);
+            }
+            catch (Exception)
+            {
+                ModelState.AddModelError(
+                    string.Empty,
+                    "Ha ocurrido un error inesperado.");
+
+                return View(modelo);
+            }
+        }
+
         [HttpGet]
         public IActionResult CambiarPassword()
         {

@@ -1,0 +1,34 @@
+﻿@model PerfilViewModel
+@{
+    ViewData["Title"] = "Mi perfil";
+}
+
+<h1 class="titulo-tarjeta">Mi perfil</h1>
+<div class="border shadow p-3 mb-5">
+    <table class="table table-striped shadow-sm p-3 mb-4 border">
+        <thead>
+            <tr>
+                <th scope="col">Email</th>
+                <th scope="col">Rol</th>
+                <th scope="col">Administración</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>@Model.Email</td>
+                <td><span class="badge bg-info">@Model.Rol</span></td>
+                <td>
+                    <div class="dropdown">
+                        <button class="btn btn-secondary btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Ajustes
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" asp-action="Editar"><i class="bi bi-pencil me-2"></i>Editar perfil</a></li>
+                            <li><a class="dropdown-item" asp-action="CambiarPassword"><i class="bi bi-shield-lock me-2"></i>Cambiar contraseña</a></li>
+                        </ul>
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>

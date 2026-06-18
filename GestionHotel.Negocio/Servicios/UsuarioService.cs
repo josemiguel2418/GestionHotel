@@ -44,7 +44,9 @@ namespace GestionHotel.Negocio.Servicios
                 throw new EntityNotFoundException($"No se encontró el usuario con Id {id} para eliminar.");
 
             }
-            return new UsuarioDTO { Email = usuario.Email!, Id = usuario.Id };
+            var rol = (await _userManager.GetRolesAsync(usuario)).FirstOrDefault() ?? "";
+
+            return new UsuarioDTO { Email = usuario.Email!, Id = usuario.Id,Rol=rol };
         }
         public async Task Registrar(UsuarioCreacionDTO modeloCreacionDTO, string usuarioCreacionId)
         {

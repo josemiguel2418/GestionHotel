@@ -1,4 +1,5 @@
-﻿using GestionHotel.Negocio.Dtos;
+﻿using GestionHotel.Datos.Users;
+using GestionHotel.Negocio.Dtos;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -16,5 +17,6 @@ namespace GestionHotel.Negocio.Servicios.Interfaces
         Task<List<RolDTO>> ObtenerRolesAsync();
         Task<string?> ObtenerRolUsuarioIdAsync(string usuarioId);
         Task CambiarRol(RolUsuarioAsignacionDTO modelo);
+        Task CambiarPassword(CambiarPasswordDTO cambiarPasswordDTO, string usuarioId);
     }
 }

@@ -48,6 +48,7 @@ namespace GestionHotel.Negocio.Servicios
 
             return new UsuarioDTO { Email = usuario.Email!, Id = usuario.Id,Rol=rol };
         }
+
         public async Task Registrar(UsuarioCreacionDTO modeloCreacionDTO, string usuarioCreacionId)
         {
             var usuario = new ApplicationUser { Email = modeloCreacionDTO.Email, UserName = modeloCreacionDTO.UserName, Activo = true, FechaCreacion = DateTime.UtcNow, DebeCambiarPassword = true, UsuarioCreacionId = usuarioCreacionId };
@@ -119,6 +120,21 @@ namespace GestionHotel.Negocio.Servicios
             var rolDB = (await _roleManager.FindByNameAsync(nombreRolUsuario));
             return rolDB!.Id;
             
+        }
+
+        public async Task CambiarPassword(CambiarPasswordDTO cambiarPasswordDTO,string usuarioId)
+        {
+            var usuarioDB = await _userManager.FindByIdAsync(usuarioId);
+            if(usuarioDB is null)
+            {
+                throw new EntityNotFoundException($"No se encontró el usuario con Id {usuarioId}.");
+            }
+            var resultado = await _userManager.ChangePasswordAsync(usuarioDB, cambiarPasswordDTO.PasswordActual, cambiarPasswordDTO.NuevoPassword);
+            if (!resultado.Succeeded)
+            {
+                var errores = resultado.Errors.Select(e => e.Description);
+                throw new ValidationException(errores);
+            }
         }
 
         public async Task CambiarRol(RolUsuarioAsignacionDTO modelo)

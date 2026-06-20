@@ -1,4 +1,5 @@
-﻿using GestionHotel.Negocio.Dtos;
+﻿using GestionHotel.Compartidos.Exceptions;
+using GestionHotel.Negocio.Dtos;
 using GestionHotel.Negocio.Servicios;
 using GestionHotel.Negocio.Servicios.Interfaces;
 using GestionHotel.UI.MVC.Models;
@@ -62,7 +63,68 @@ namespace GestionHotel.UI.MVC.Controllers
                     "Ha ocurrido un error inesperado.");
                 return View(modelo);
             }
+        }
+        [HttpGet]
+        public async Task<IActionResult> Editar(int id)
+        {
+            try
+            {
+                var clienteDTO = await _clienteService.ObtenerPorIdAsync(id);
+                var modelo = new ClienteEdicionViewModel
+                {
+                    Id = id,
+                    Nombre = clienteDTO.Nombre,
+                    Apellido = clienteDTO.Apellido,
+                    Identificacion = clienteDTO.Identificacion
+                };
+                return View(modelo);
+            }
+            catch (EntityNotFoundException ex)
+            {
+                return RedirectToAction("RecursoNoEncontrado", "Error", new { Mensaje = ex.Message });
+            }
+            catch (Exception)
+            {
+                return RedirectToAction("ErrorGeneral", "Error");
+            }
+        }
+        [HttpPost]
+        public async Task<IActionResult> Editar(ClienteEdicionViewModel modelo)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(modelo);
+            }
+            try
+            {
+                var usuarioAutenticadoId = User.FindFirstValue(ClaimTypes.NameIdentifier)!;
+                var clienteDTO = new ClienteEdicionDTO
+                {
+                    Id = modelo.Id,
+                    Nombre = modelo.Nombre,
+                    Apellido = modelo.Apellido,
+                    Identificacion = modelo.Identificacion
+                };
+                await _clienteService.EditarAsync(clienteDTO,usuarioAutenticadoId);
+                return RedirectToAction("Index");
+            }
+            catch (InvalidOperationException ex)
+            {
+                ModelState.AddModelError(nameof(modelo.Identificacion), ex.Message);
+                return View(modelo);
+            }
+            catch (EntityNotFoundException ex)
+            {
+                return RedirectToAction("RecursoNoEncontrado", "Error", new { Mensaje = ex.Message });
+            }
+            catch (Exception)
+            {
+                ModelState.AddModelError(
+                   string.Empty,
+                   "Ha ocurrido un error inesperado.");
 
+                return View(modelo);
+            }
         }
     }
 }

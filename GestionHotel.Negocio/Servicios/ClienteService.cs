@@ -2,10 +2,11 @@
 using GestionHotel.Datos.Repositorios.Interfaces;
 using GestionHotel.Entidades.Cliente;
 using GestionHotel.Negocio.Dtos;
+using GestionHotel.Negocio.Servicios.Interfaces;
 
 namespace GestionHotel.Negocio.Servicios
 {
-    public class ClienteService
+    public class ClienteService : IClienteService
     {
         private readonly IClienteRepository _clienteRepository;
 

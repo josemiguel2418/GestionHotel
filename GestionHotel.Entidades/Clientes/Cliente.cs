@@ -15,6 +15,7 @@
         public DateTime? FechaDesactivacion { get; set; }
 
         public string? UsuarioDesactivacionId { get; set; }
+        public bool Activo {  get; set; }
 
     }
 }

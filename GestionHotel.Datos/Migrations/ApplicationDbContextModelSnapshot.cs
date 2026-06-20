@@ -119,6 +119,9 @@ namespace GestionHotel.Datos.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<bool>("Activo")
+                        .HasColumnType("bit");
+
                     b.Property<string>("Apellido")
                         .IsRequired()
                         .HasMaxLength(60)
@@ -163,7 +166,7 @@ namespace GestionHotel.Datos.Migrations
 
                     b.HasIndex("UsuarioModificacionId");
 
-                    b.ToTable("Clientes", null, t =>
+                    b.ToTable("Clientes", t =>
                         {
                             t.HasCheckConstraint("CK_Clientes_Identificacion_Longitud", "LEN(Identificacion) = 11");
                         });
@@ -187,7 +190,7 @@ namespace GestionHotel.Datos.Migrations
                     b.HasIndex("Nombre")
                         .IsUnique();
 
-                    b.ToTable("EstadosHabitaciones", (string)null);
+                    b.ToTable("EstadosHabitaciones");
                 });
 
             modelBuilder.Entity("GestionHotel.Entidades.Habitaciones.Habitacion", b =>
@@ -221,7 +224,7 @@ namespace GestionHotel.Datos.Migrations
 
                     b.HasIndex("TipoHabitacionId");
 
-                    b.ToTable("Habitaciones", null, t =>
+                    b.ToTable("Habitaciones", t =>
                         {
                             t.HasCheckConstraint("CK_Habitaciones_NumeroHabitacion_MayorQueCero", "NumeroHabitacion > 0");
                         });
@@ -243,7 +246,7 @@ namespace GestionHotel.Datos.Migrations
                     b.HasIndex("Numero")
                         .IsUnique();
 
-                    b.ToTable("Pisos", null, t =>
+                    b.ToTable("Pisos", t =>
                         {
                             t.HasCheckConstraint("CK_Piso_Numero_MayorQueCero", "Numero > 0");
                         });
@@ -276,7 +279,7 @@ namespace GestionHotel.Datos.Migrations
                     b.HasIndex("Nombre")
                         .IsUnique();
 
-                    b.ToTable("TiposHabitaciones", (string)null);
+                    b.ToTable("TiposHabitaciones");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>

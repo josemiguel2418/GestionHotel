@@ -126,5 +126,47 @@ namespace GestionHotel.UI.MVC.Controllers
                 return View(modelo);
             }
         }
+        [HttpGet]
+        public async Task<IActionResult> Borrar(int id)
+        {
+            try
+            {
+                var clienteDTO = await _clienteService.ObtenerPorIdAsync(id);
+                var modelo = new ClienteEliminacionViewModel
+                {
+                    Id = clienteDTO.Id,
+                    NombreCompleto =$"{clienteDTO.Nombre} {clienteDTO.Apellido}",
+                };
+                return View(modelo);
+            }
+            catch (EntityNotFoundException ex)
+            {
+                return RedirectToAction("RecursoNoEncontrado", "Error", new { Mensaje = ex.Message });
+            }
+            catch (Exception)
+            {
+                return RedirectToAction("ErrorGeneral", "Error");
+            }
+        }
+        [HttpPost]
+        public async Task<IActionResult> BorrarCliente(int id)
+        {
+            try
+            {
+                var usuarioAutenticadoId = User.FindFirstValue(ClaimTypes.NameIdentifier)!;
+                await _clienteService.EliminarAsync(id,usuarioAutenticadoId);
+                return RedirectToAction("Index");
+            }
+            catch (EntityNotFoundException ex)
+            {
+                return RedirectToAction("RecursoNoEncontrado", "Error", new { Mensaje = ex.Message });
+
+            }
+            catch (Exception)
+            {
+                return RedirectToAction("ErrorGeneral", "Error");
+            }
+        }
+
     }
 }

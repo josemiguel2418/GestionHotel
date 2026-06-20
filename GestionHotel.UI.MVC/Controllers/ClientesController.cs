@@ -1,7 +1,9 @@
-﻿using GestionHotel.Negocio.Servicios;
+﻿using GestionHotel.Negocio.Dtos;
+using GestionHotel.Negocio.Servicios;
 using GestionHotel.Negocio.Servicios.Interfaces;
 using GestionHotel.UI.MVC.Models;
 using Microsoft.AspNetCore.Mvc;
+using System.Security.Claims;
 
 namespace GestionHotel.UI.MVC.Controllers
 {
@@ -13,6 +15,7 @@ namespace GestionHotel.UI.MVC.Controllers
         {
             _clienteService= clienteService;
         }
+        [HttpGet]
         public async Task<IActionResult> Index()
         {
             var clientesDTO = await _clienteService.ObtenerTodosAsync();
@@ -22,6 +25,44 @@ namespace GestionHotel.UI.MVC.Controllers
                 NombreCompleto = $"{c.Nombre} {c.Apellido}"
             }).ToList();
             return View(modelo);
+        }
+        [HttpGet]
+        public IActionResult Crear()
+        {
+            return View();
+        }
+        [HttpPost]
+        public async Task<IActionResult> Crear(ClienteCreacionViewModel modelo)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(modelo);
+            }
+            try
+            {
+                var usuarioAutenticadoId = User.FindFirstValue(ClaimTypes.NameIdentifier)!;
+                var clienteDTO = new ClienteCreacionDTO 
+                { 
+                    Nombre = modelo.Nombre,
+                    Apellido = modelo.Apellido,
+                    Identificacion = modelo.Identificacion 
+                };
+                await _clienteService.InsertarAsync(clienteDTO,usuarioAutenticadoId);
+                return RedirectToAction("Index");
+
+            }catch(InvalidOperationException ex)
+            {
+                ModelState.AddModelError(nameof(modelo.Identificacion), ex.Message);
+                return View(modelo);
+            }
+            catch (Exception)
+            {
+                ModelState.AddModelError(
+                    string.Empty,
+                    "Ha ocurrido un error inesperado.");
+                return View(modelo);
+            }
+
         }
     }
 }

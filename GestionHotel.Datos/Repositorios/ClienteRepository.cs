@@ -53,5 +53,21 @@ namespace GestionHotel.Datos.Repositorios
             await _context.SaveChangesAsync();
             return true;
         }
+
+        public async Task<bool> ExistePorIdentificacionAsync(string identificacion)
+        {
+            return await _context.Clientes
+                .AnyAsync(c => c.Identificacion == identificacion);
+        }
+
+        public async Task<bool> ExistePorIdentificacionAsync(
+            int id,
+            string identificacion)
+        {
+            return await _context.Clientes
+                .AnyAsync(c =>
+                    c.Id != id &&
+                    c.Identificacion == identificacion);
+        }
     }
 }

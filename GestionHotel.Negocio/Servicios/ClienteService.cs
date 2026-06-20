@@ -40,7 +40,10 @@ namespace GestionHotel.Negocio.Servicios
         }
         public async Task InsertarAsync(ClienteCreacionDTO modeloCreacionDTO,string usuarioCreacionId)
         {
-            // agregar validacion de existencia por identificación
+            if(await _clienteRepository.ExistePorIdentificacionAsync(modeloCreacionDTO.Identificacion))
+            {
+                throw new InvalidOperationException("Ya existe un cliente con esa identificación");
+            }
             var cliente = new Cliente
             {
                 Nombre = modeloCreacionDTO.Nombre,
@@ -54,7 +57,10 @@ namespace GestionHotel.Negocio.Servicios
 
         public async Task EditarAsync(ClienteEdicionDTO modeloEdicionDTO,string usuarioEdicionId)
         {
-            // agregar validacion de existencia por identificación
+            if (await _clienteRepository.ExistePorIdentificacionAsync(modeloEdicionDTO.Id,modeloEdicionDTO.Identificacion))
+            {
+                throw new InvalidOperationException("Ya existe un cliente con esa identificación");
+            }
 
             var cliente = new Cliente
             {

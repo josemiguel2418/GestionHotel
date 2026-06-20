@@ -8,6 +8,6 @@ namespace GestionHotel.Datos.Repositorios.Interfaces
         Task<Cliente?> ObtenerPorIdAsync(int id);
         Task InsertarAsync(Cliente cliente);
         Task<bool> EditarAsync(Cliente cliente);
-        Task<bool> EliminarAsync(int id, string usuarioDesactivacionId, DateTime fechaDesactivacion)
+        Task<bool> EliminarAsync(int id, string usuarioDesactivacionId, DateTime fechaDesactivacion);
     }
 }

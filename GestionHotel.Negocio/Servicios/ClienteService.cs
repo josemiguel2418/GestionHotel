@@ -52,6 +52,24 @@ namespace GestionHotel.Negocio.Servicios
             await _clienteRepository.InsertarAsync(cliente);
         }
 
-        
+        public async Task EditarAsync(ClienteEdicionDTO modeloEdicionDTO,string usuarioEdicionId)
+        {
+            // agregar validacion de existencia por identificación
+
+            var cliente = new Cliente
+            {
+                Id = modeloEdicionDTO.Id
+                Nombre = modeloEdicionDTO.Nombre,
+                Apellido = modeloEdicionDTO.Apellido,
+                Identificacion = modeloEdicionDTO.Identificacion,
+                UsuarioModificacionId = usuarioEdicionId,
+                FechaModificacion = DateTime.UtcNow
+            };
+           var resultado =  await _clienteRepository.EditarAsync(cliente);
+            if (!resultado)
+            {
+                throw new EntityNotFoundException($"No se encontró el cliente con Id {modeloEdicionDTO.Id} para editar.");
+            }
+        }
     }
 }

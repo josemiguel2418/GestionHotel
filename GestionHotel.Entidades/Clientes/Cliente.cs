@@ -7,7 +7,7 @@
         public required string Apellido { get; set; }
         public required string Identificacion { get; set; }
         public DateTime FechaCreacion { get; set; }
-        public required string UsuarioCreacionId { get; set; }
+        public string UsuarioCreacionId { get; set; } = null!;
 
         public DateTime? FechaModificacion { get; set; }
 

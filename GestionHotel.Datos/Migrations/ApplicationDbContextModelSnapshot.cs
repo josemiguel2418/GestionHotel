@@ -163,7 +163,7 @@ namespace GestionHotel.Datos.Migrations
 
                     b.HasIndex("UsuarioModificacionId");
 
-                    b.ToTable("Clientes", t =>
+                    b.ToTable("Clientes", null, t =>
                         {
                             t.HasCheckConstraint("CK_Clientes_Identificacion_Longitud", "LEN(Identificacion) = 11");
                         });
@@ -187,7 +187,7 @@ namespace GestionHotel.Datos.Migrations
                     b.HasIndex("Nombre")
                         .IsUnique();
 
-                    b.ToTable("EstadosHabitaciones");
+                    b.ToTable("EstadosHabitaciones", (string)null);
                 });
 
             modelBuilder.Entity("GestionHotel.Entidades.Habitaciones.Habitacion", b =>
@@ -221,7 +221,7 @@ namespace GestionHotel.Datos.Migrations
 
                     b.HasIndex("TipoHabitacionId");
 
-                    b.ToTable("Habitaciones", t =>
+                    b.ToTable("Habitaciones", null, t =>
                         {
                             t.HasCheckConstraint("CK_Habitaciones_NumeroHabitacion_MayorQueCero", "NumeroHabitacion > 0");
                         });
@@ -243,7 +243,7 @@ namespace GestionHotel.Datos.Migrations
                     b.HasIndex("Numero")
                         .IsUnique();
 
-                    b.ToTable("Pisos", t =>
+                    b.ToTable("Pisos", null, t =>
                         {
                             t.HasCheckConstraint("CK_Piso_Numero_MayorQueCero", "Numero > 0");
                         });
@@ -276,7 +276,7 @@ namespace GestionHotel.Datos.Migrations
                     b.HasIndex("Nombre")
                         .IsUnique();
 
-                    b.ToTable("TiposHabitaciones");
+                    b.ToTable("TiposHabitaciones", (string)null);
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>

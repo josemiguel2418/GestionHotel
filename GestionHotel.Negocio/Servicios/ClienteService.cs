@@ -1,5 +1,4 @@
 ﻿using GestionHotel.Compartidos.Exceptions;
-using GestionHotel.Datos.Repositorios;
 using GestionHotel.Datos.Repositorios.Interfaces;
 using GestionHotel.Entidades.Cliente;
 using GestionHotel.Negocio.Dtos;
@@ -59,7 +58,7 @@ namespace GestionHotel.Negocio.Servicios
 
             var cliente = new Cliente
             {
-                Id = modeloEdicionDTO.Id
+                Id = modeloEdicionDTO.Id,
                 Nombre = modeloEdicionDTO.Nombre,
                 Apellido = modeloEdicionDTO.Apellido,
                 Identificacion = modeloEdicionDTO.Identificacion,
@@ -70,6 +69,14 @@ namespace GestionHotel.Negocio.Servicios
             if (!resultado)
             {
                 throw new EntityNotFoundException($"No se encontró el cliente con Id {modeloEdicionDTO.Id} para editar.");
+            }
+        }
+        public async Task EliminarAsync(int id, string usuarioDesactivacionId)
+        {
+            var resultado = await _clienteRepository.EliminarAsync(id, usuarioDesactivacionId, DateTime.UtcNow);
+            if (!resultado)
+            {
+                throw new EntityNotFoundException($"No se encontró el cliete con Id {id} para eliminar.");
             }
         }
     }

@@ -41,7 +41,7 @@ namespace GestionHotel.Negocio.Servicios
             var usuario = await _userManager.FindByIdAsync(id);
             if (usuario is null)
             {
-                throw new EntityNotFoundException($"No se encontró el usuario con Id {id} para eliminar.");
+                throw new EntityNotFoundException($"No se encontró el usuario con Id {id}.");
 
             }
             var rol = (await _userManager.GetRolesAsync(usuario)).FirstOrDefault() ?? "";
@@ -65,7 +65,7 @@ namespace GestionHotel.Negocio.Servicios
             var usuarioDB = await _userManager.FindByIdAsync(modeloEdicionDTO.Id);
             if (usuarioDB is null)
             {
-                throw new EntityNotFoundException($"No se encontró el usuario con Id {modeloEdicionDTO.Id} para eliminar.");
+                throw new EntityNotFoundException($"No se encontró el usuario con Id {modeloEdicionDTO.Id} para editar.");
             }
             usuarioDB.Email = modeloEdicionDTO.Email;
             usuarioDB.NormalizedEmail = _userManager.NormalizeEmail(modeloEdicionDTO.Email);

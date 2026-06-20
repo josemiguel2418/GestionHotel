@@ -84,7 +84,7 @@ namespace GestionHotel.Negocio.Servicios
             var resultado = await _clienteRepository.EliminarAsync(id, usuarioDesactivacionId, DateTime.UtcNow);
             if (!resultado)
             {
-                throw new EntityNotFoundException($"No se encontró el cliete con Id {id} para eliminar.");
+                throw new EntityNotFoundException($"No se encontró el cliente con Id {id} para eliminar.");
             }
         }
     }

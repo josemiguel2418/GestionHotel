@@ -19,6 +19,7 @@ namespace GestionHotel.Negocio.Servicios
             var clientesBD = await _clienteRepository.ObtenerTodosAsync();
             return clientesBD.Select(c => new ClienteDetalleDTO
             {
+                Id = c.Id,
                 Nombre = c.Nombre,
                 Apellido = c.Apellido
             }).ToList();

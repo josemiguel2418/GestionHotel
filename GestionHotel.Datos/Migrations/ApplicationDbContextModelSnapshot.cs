@@ -111,6 +111,64 @@ namespace GestionHotel.Datos.Migrations
                     b.ToTable("AspNetUsers", (string)null);
                 });
 
+            modelBuilder.Entity("GestionHotel.Entidades.Cliente.Cliente", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Apellido")
+                        .IsRequired()
+                        .HasMaxLength(60)
+                        .HasColumnType("nvarchar(60)");
+
+                    b.Property<DateTime>("FechaCreacion")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("FechaDesactivacion")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("FechaModificacion")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Identificacion")
+                        .IsRequired()
+                        .HasColumnType("char(11)");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasMaxLength(60)
+                        .HasColumnType("nvarchar(60)");
+
+                    b.Property<string>("UsuarioCreacionId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("UsuarioDesactivacionId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("UsuarioModificacionId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Identificacion")
+                        .IsUnique();
+
+                    b.HasIndex("UsuarioCreacionId");
+
+                    b.HasIndex("UsuarioDesactivacionId");
+
+                    b.HasIndex("UsuarioModificacionId");
+
+                    b.ToTable("Clientes", t =>
+                        {
+                            t.HasCheckConstraint("CK_Clientes_Identificacion_Longitud", "LEN(Identificacion) = 11");
+                        });
+                });
+
             modelBuilder.Entity("GestionHotel.Entidades.Habitaciones.EstadoHabitacion", b =>
                 {
                     b.Property<int>("Id")
@@ -352,6 +410,25 @@ namespace GestionHotel.Datos.Migrations
                     b.HasKey("UserId", "LoginProvider", "Name");
 
                     b.ToTable("AspNetUserTokens", (string)null);
+                });
+
+            modelBuilder.Entity("GestionHotel.Entidades.Cliente.Cliente", b =>
+                {
+                    b.HasOne("GestionHotel.Datos.Users.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("UsuarioCreacionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("GestionHotel.Datos.Users.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("UsuarioDesactivacionId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("GestionHotel.Datos.Users.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("UsuarioModificacionId")
+                        .OnDelete(DeleteBehavior.Restrict);
                 });
 
             modelBuilder.Entity("GestionHotel.Entidades.Habitaciones.Habitacion", b =>

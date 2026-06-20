@@ -1,4 +1,5 @@
 ﻿using GestionHotel.Datos.Users;
+using GestionHotel.Entidades.Cliente;
 using GestionHotel.Entidades.Habitaciones;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
@@ -38,7 +39,7 @@ namespace GestionHotel.Datos.DataContext
             builder.Entity<Habitacion>(entity =>
             {
                 entity.HasIndex(h => h.NumeroHabitacion).IsUnique();
-                
+
                 entity.ToTable(t => t.HasCheckConstraint("CK_Habitaciones_NumeroHabitacion_MayorQueCero", "NumeroHabitacion > 0"));
 
                 entity.HasOne(h => h.Piso)
@@ -57,11 +58,34 @@ namespace GestionHotel.Datos.DataContext
                       .OnDelete(DeleteBehavior.Restrict);
             });
 
+            builder.Entity<Cliente>(entity =>
+            {
+                entity.Property(c => c.Nombre).IsRequired().HasMaxLength(60);
+                entity.Property(c => c.Apellido).IsRequired().HasMaxLength(60);
+                entity.Property(c => c.Identificacion).IsRequired().HasColumnType("char(11)");
+                entity.ToTable(c => c.HasCheckConstraint("CK_Clientes_Identificacion_Longitud", "LEN(Identificacion) = 11"));
+                entity.HasIndex(c => c.Identificacion).IsUnique();
+
+                entity.HasOne<ApplicationUser>()
+                .WithMany()
+                .HasForeignKey(c => c.UsuarioCreacionId)
+                .OnDelete(DeleteBehavior.Restrict);
+                entity.HasOne<ApplicationUser>()
+                .WithMany()
+                .HasForeignKey(c => c.UsuarioModificacionId)
+                .OnDelete(DeleteBehavior.Restrict);
+                entity.HasOne<ApplicationUser>()
+                .WithMany()
+                .HasForeignKey(c => c.UsuarioDesactivacionId)
+                .OnDelete(DeleteBehavior.Restrict);
+            });
+
         }
         public DbSet<Piso> Pisos { get; set; }
         public DbSet<TipoHabitacion> TiposHabitaciones { get; set; }
         public DbSet<EstadoHabitacion> EstadosHabitaciones { get; set; }
         public DbSet<Habitacion> Habitaciones { get; set; }
+        public DbSet<Cliente> Clientes { get; set; }
 
     }
 }

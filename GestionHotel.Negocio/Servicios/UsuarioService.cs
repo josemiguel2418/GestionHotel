@@ -46,7 +46,7 @@ namespace GestionHotel.Negocio.Servicios
             }
             var rol = (await _userManager.GetRolesAsync(usuario)).FirstOrDefault() ?? "";
 
-            return new UsuarioDTO { Email = usuario.Email!, Id = usuario.Id,Rol=rol };
+            return new UsuarioDTO { Email = usuario.Email!, Id = usuario.Id, Rol = rol };
         }
 
         public async Task Registrar(UsuarioCreacionDTO modeloCreacionDTO, string usuarioCreacionId)
@@ -112,20 +112,20 @@ namespace GestionHotel.Negocio.Servicios
                 throw new EntityNotFoundException($"No se encontró el usuario con Id {usuarioId}.");
             }
             var nombreRolUsuario = (await _userManager.GetRolesAsync(usuarioDB)).FirstOrDefault();
-            if(nombreRolUsuario is null)
+            if (nombreRolUsuario is null)
             {
                 return null;
             }
 
             var rolDB = (await _roleManager.FindByNameAsync(nombreRolUsuario));
             return rolDB!.Id;
-            
+
         }
 
-        public async Task CambiarPassword(CambiarPasswordDTO cambiarPasswordDTO,string usuarioId)
+        public async Task CambiarPassword(CambiarPasswordDTO cambiarPasswordDTO, string usuarioId)
         {
             var usuarioDB = await _userManager.FindByIdAsync(usuarioId);
-            if(usuarioDB is null)
+            if (usuarioDB is null)
             {
                 throw new EntityNotFoundException($"No se encontró el usuario con Id {usuarioId}.");
             }
@@ -134,6 +134,48 @@ namespace GestionHotel.Negocio.Servicios
             {
                 var errores = resultado.Errors.Select(e => e.Description);
                 throw new ValidationException(errores);
+            }
+        }
+
+        public async Task ResetearPasswordDTO(ResetearPasswordDTO resetearPasswordDTO)
+        {
+            await using var transaction = await _context.Database.BeginTransactionAsync();
+            try
+            {
+
+
+                var usuarioDB = await _userManager.FindByIdAsync(resetearPasswordDTO.UsuarioId);
+
+                if (usuarioDB is null)
+                {
+                    throw new EntityNotFoundException(
+                        $"No se encontró el usuario con Id {resetearPasswordDTO.UsuarioId}.");
+                }
+                var token = await _userManager.GeneratePasswordResetTokenAsync(usuarioDB);
+                var resultado = await _userManager.ResetPasswordAsync(usuarioDB, token, resetearPasswordDTO.NuevoPassword);
+                if (!resultado.Succeeded)
+                {
+                    var errores = resultado.Errors
+                        .Select(x => x.Description);
+
+                    throw new ValidationException(errores);
+                }
+                usuarioDB.UsuarioModificacionId = resetearPasswordDTO.UsuarioModificacionId;
+                usuarioDB.FechaModificacion = DateTime.UtcNow;
+                
+                var resultadoActualizacion = await _userManager.UpdateAsync(usuarioDB);
+
+                if (!resultadoActualizacion.Succeeded)
+                {
+                    throw new ValidationException(
+                        resultadoActualizacion.Errors.Select(x => x.Description));
+                }
+                await transaction.CommitAsync();
+            }
+            catch
+            {
+                await transaction.RollbackAsync();
+                throw;
             }
         }
 
@@ -198,7 +240,7 @@ namespace GestionHotel.Negocio.Servicios
                     await _userManager.UpdateAsync(usuarioDB);
 
                 if (!resultadoActualizar.Succeeded)
-                {   
+                {
                     throw new ValidationException(resultadoActualizar.Errors.Select(e => e.Description));
                 }
                 await transaction.CommitAsync();

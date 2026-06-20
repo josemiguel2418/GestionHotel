@@ -18,5 +18,6 @@ namespace GestionHotel.Negocio.Servicios.Interfaces
         Task<string?> ObtenerRolUsuarioIdAsync(string usuarioId);
         Task CambiarRol(RolUsuarioAsignacionDTO modelo);
         Task CambiarPassword(CambiarPasswordDTO cambiarPasswordDTO, string usuarioId);
+        Task ResetearPasswordDTO(ResetearPasswordDTO resetearPasswordDTO);
     }
 }

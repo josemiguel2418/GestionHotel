@@ -209,6 +209,57 @@ namespace GestionHotel.UI.MVC.Controllers
 
         [HttpGet]
         [Authorize(Roles = Roles.Administrador)]
+        public IActionResult ResetearPassword(string id)
+        {
+            var modelo = new ResetearPasswordViewModel { UsuarioId = id };
+            return View(modelo);
+        }
+
+        [HttpPost]
+        [Authorize(Roles = Roles.Administrador)]
+        public async Task<IActionResult> ResetearPassword(ResetearPasswordViewModel modelo)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(modelo);
+            }
+            try
+            {
+                var usuarioAutenticadoId = User.FindFirstValue(ClaimTypes.NameIdentifier)!;
+                var modeloDTO = new ResetearPasswordDTO { NuevoPassword = modelo.NuevoPassword, UsuarioId = modelo.UsuarioId, UsuarioModificacionId = usuarioAutenticadoId };
+                await _usuarioService.ResetearPasswordDTO(modeloDTO);
+                TempData["MensajeExito"] = "La contraseña fue actualizada correctamente";
+                return RedirectToAction("Index");
+
+            }
+            catch (EntityNotFoundException ex)
+            {
+                return RedirectToAction(
+                    "RecursoNoEncontrado",
+                    "Error",
+                    new { Mensaje = ex.Message });
+            }
+            catch (ValidationException ex)
+            {
+                foreach (var error in ex.Errores)
+                {
+                    ModelState.AddModelError(string.Empty, error);
+                }
+
+                return View(modelo);
+            }
+
+            catch(Exception)
+            {
+                ModelState.AddModelError(
+                    string.Empty,
+                    "Ha ocurrido un error inesperado.");
+                return View(modelo);
+            }
+        }
+
+        [HttpGet]
+        [Authorize(Roles = Roles.Administrador)]
         public async Task<IActionResult> AsignarRol(string id)
         {
             try

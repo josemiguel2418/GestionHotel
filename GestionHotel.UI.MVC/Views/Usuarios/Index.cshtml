@@ -3,6 +3,12 @@
     ViewData["Title"] = "Índice de usuarios";
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
+@if(TempData["MensajeExito"] is string mensaje)
+{
+    <div class="alert alert-success mb-2 mensaje-exito" role="alert">
+        @mensaje
+    </div>
+}
 <h1 class="titulo-tarjeta">Usuarios</h1>
 <div class="border shadow p-3 mb-5">
     <a class="btn btn-primary fw-bold mb-4" asp-action="Registro">Nuevo Usuario</a>
@@ -36,6 +42,7 @@
                                 <ul class="dropdown-menu">
                                     <li><a class="dropdown-item" asp-action="Editar" asp-route-id="@usuario.Id"><i class="bi bi-pencil me-2"></i>Editar usuario</a></li>
                                     <li><a class="dropdown-item" asp-action="AsignarRol" asp-route-id="@usuario.Id"><i class="bi bi-shield-check me-2"></i>Asignar rol</a></li>
+                                    <li><a class="dropdown-item" asp-action="ResetearPassword" asp-route-id="@usuario.Id"><i class="bi bi-shield-lock me-2"></i>Resetear contraseña</a></li>
                                     <li><hr class="dropdown-divider"></li>
                                     <li><a class="dropdown-item text-danger" asp-action="Borrar" asp-route-id="@usuario.Id"><i class="bi bi-trash me-2"></i>Eliminar usuario</a></li>
                                 </ul>
@@ -52,3 +59,13 @@
         <h4>No hay usuarios registrados</h4>
     }
 </div>
+@section Scripts{
+    <script>
+        const $mensajeExito = document.querySelector(".mensaje-exito");
+        if($mensajeExito){
+            setTimeout(()=>{
+                $mensajeExito.remove();
+            },3000)
+        }
+    </script>
+}

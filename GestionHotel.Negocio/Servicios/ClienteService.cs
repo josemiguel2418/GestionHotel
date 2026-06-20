@@ -52,7 +52,8 @@ namespace GestionHotel.Negocio.Servicios
                 Apellido = modeloCreacionDTO.Apellido,
                 Identificacion = modeloCreacionDTO.Identificacion,
                 UsuarioCreacionId = usuarioCreacionId,
-                FechaCreacion = DateTime.UtcNow
+                FechaCreacion = DateTime.UtcNow,
+                Activo = true
             };
             await _clienteRepository.InsertarAsync(cliente);
         }

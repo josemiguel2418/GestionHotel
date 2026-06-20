@@ -50,6 +50,7 @@ namespace GestionHotel.Datos.Repositorios
             }
             clienteBD.UsuarioDesactivacionId = usuarioDesactivacionId;
             clienteBD.FechaDesactivacion = fechaDesactivacion;
+            clienteBD.Activo = false;
             await _context.SaveChangesAsync();
             return true;
         }

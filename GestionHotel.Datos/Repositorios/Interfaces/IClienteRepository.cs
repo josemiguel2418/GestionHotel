@@ -1,0 +1,13 @@
+﻿using GestionHotel.Entidades.Cliente;
+
+namespace GestionHotel.Datos.Repositorios.Interfaces
+{
+    public interface IClienteRepository
+    {
+        Task<List<Cliente>> ObtenerTodosAsync();
+        Task<Cliente?> ObtenerPorIdAsync(int id);
+        Task InsertarAsync(Cliente cliente);
+        Task<bool> EditarAsync(Cliente cliente);
+        Task<bool> EliminarAsync(int id, string usuarioDesactivacionId, DateTime fechaDesactivacion)
+    }
+}

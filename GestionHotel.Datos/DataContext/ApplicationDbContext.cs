@@ -1,5 +1,5 @@
 ﻿using GestionHotel.Datos.Users;
-using GestionHotel.Entidades.Cliente;
+using GestionHotel.Entidades.Clientes;
 using GestionHotel.Entidades.Habitaciones;
 using GestionHotel.Entidades.Reservas;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;

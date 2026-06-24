@@ -1,6 +1,6 @@
 ﻿using GestionHotel.Compartidos.Exceptions;
 using GestionHotel.Datos.Repositorios.Interfaces;
-using GestionHotel.Entidades.Cliente;
+using GestionHotel.Entidades.Clientes;
 using GestionHotel.Negocio.Dtos;
 using GestionHotel.Negocio.Servicios.Interfaces;
 

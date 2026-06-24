@@ -1,4 +1,4 @@
-﻿namespace GestionHotel.Entidades.Cliente
+﻿namespace GestionHotel.Entidades.Clientes
 {
     public class Cliente
     {

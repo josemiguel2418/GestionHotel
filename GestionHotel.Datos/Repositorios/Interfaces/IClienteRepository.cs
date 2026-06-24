@@ -1,4 +1,4 @@
-﻿using GestionHotel.Entidades.Cliente;
+﻿using GestionHotel.Entidades.Clientes;
 
 namespace GestionHotel.Datos.Repositorios.Interfaces
 {

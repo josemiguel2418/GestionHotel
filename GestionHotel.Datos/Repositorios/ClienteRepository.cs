@@ -1,6 +1,6 @@
 ﻿using GestionHotel.Datos.DataContext;
 using GestionHotel.Datos.Repositorios.Interfaces;
-using GestionHotel.Entidades.Cliente;
+using GestionHotel.Entidades.Clientes;
 using Microsoft.EntityFrameworkCore;
 
 namespace GestionHotel.Datos.Repositorios

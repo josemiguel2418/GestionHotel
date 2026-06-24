@@ -282,6 +282,24 @@ namespace GestionHotel.Datos.Migrations
                     b.ToTable("TiposHabitaciones");
                 });
 
+            modelBuilder.Entity("GestionHotel.Entidades.Reservas.EstadoReserva", b =>
+                {
+                    b.Property<int>("Id")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Nombre")
+                        .IsUnique();
+
+                    b.ToTable("EstadosReservas");
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
                 {
                     b.Property<string>("Id")

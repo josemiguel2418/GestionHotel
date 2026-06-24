@@ -1,6 +1,7 @@
 ﻿using GestionHotel.Datos.Users;
 using GestionHotel.Entidades.Cliente;
 using GestionHotel.Entidades.Habitaciones;
+using GestionHotel.Entidades.Reservas;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
@@ -79,6 +80,13 @@ namespace GestionHotel.Datos.DataContext
                 .HasForeignKey(c => c.UsuarioDesactivacionId)
                 .OnDelete(DeleteBehavior.Restrict);
             });
+            builder.Entity<EstadoReserva>(entity =>
+            {
+                entity.Property(er => er.Id).ValueGeneratedNever();
+                entity.HasIndex(er => er.Nombre).IsUnique();
+                entity.Property(er => er.Nombre).IsRequired().HasMaxLength(30);
+
+            });
 
         }
         public DbSet<Piso> Pisos { get; set; }
@@ -86,6 +94,7 @@ namespace GestionHotel.Datos.DataContext
         public DbSet<EstadoHabitacion> EstadosHabitaciones { get; set; }
         public DbSet<Habitacion> Habitaciones { get; set; }
         public DbSet<Cliente> Clientes { get; set; }
+        public DbSet<EstadoReserva> EstadosReservas { get; set; }
 
     }
 }

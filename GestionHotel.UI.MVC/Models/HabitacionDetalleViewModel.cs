@@ -10,18 +10,20 @@ namespace GestionHotel.UI.MVC.Models
         public int NumeroPiso { get; set; }
         public int EstadoHabitacionId { get; set; }
         public required string EstadoHabitacion { get; set; }
-        private (string Borde, string EstadoCss, string Icono) EstilosVisuales => ((EstadoHabitacionEnum)EstadoHabitacionId) switch
+        private (string Borde, string EstadoCss, string Icono,string Controlador,string UrlAccion) ConfiguracionLink => ((EstadoHabitacionEnum)EstadoHabitacionId) switch
         {
-            EstadoHabitacionEnum.Disponible => ("border-success", "bg-success text-white", "bi bi-door-open-fill"),
-            EstadoHabitacionEnum.Ocupada => ("border-danger", "bg-danger text-white", "bi bi-lock-fill"),
-            EstadoHabitacionEnum.Mantenimiento => ("border-warning", "bg-warning text-black", "bi bi-wrench-adjustable"),
-            EstadoHabitacionEnum.Limpieza => ("border-info", "bg-info text-black", "bi bi-bucket-fill"),
-            _ => ("border-secondary", "bg-secondary text-white", "bi bi-question")
+            EstadoHabitacionEnum.Disponible => ("border-success", "bg-success text-white", "bi bi-door-open-fill", "Reservas","Crear"),
+            EstadoHabitacionEnum.Ocupada => ("border-danger", "bg-danger text-white", "bi bi-lock-fill","Reservas","RegistrarSalida"),
+            EstadoHabitacionEnum.Mantenimiento => ("border-warning", "bg-warning text-black", "bi bi-wrench-adjustable","Habitaciones","MarcarDisponible"),
+            EstadoHabitacionEnum.Limpieza => ("border-info", "bg-info text-black", "bi bi-bucket-fill", "Habitaciones", "MarcarDisponible"),
+            _ => ("border-secondary", "bg-secondary text-white", "bi bi-question","","")
         };
 
-        public string BordesClass => $"border {EstilosVisuales.Borde}";
-        public string EstadoClass => EstilosVisuales.EstadoCss;
-        public string IconoClass => EstilosVisuales.Icono;
+        public string BordesClass => $"border {ConfiguracionLink.Borde}";
+        public string EstadoClass => ConfiguracionLink.EstadoCss;
+        public string IconoClass => ConfiguracionLink.Icono;
+        public string Controlador => ConfiguracionLink.Controlador;
+        public string Accion => ConfiguracionLink.UrlAccion;
     }
 }
 

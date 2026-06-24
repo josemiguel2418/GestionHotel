@@ -80,6 +80,7 @@ namespace GestionHotel.Datos.DataContext
                 .HasForeignKey(c => c.UsuarioDesactivacionId)
                 .OnDelete(DeleteBehavior.Restrict);
             });
+
             builder.Entity<EstadoReserva>(entity =>
             {
                 entity.Property(er => er.Id).ValueGeneratedNever();
@@ -88,6 +89,39 @@ namespace GestionHotel.Datos.DataContext
 
             });
 
+            builder.Entity<Reserva>(entity =>
+            {
+                entity.Property(r => r.Precio).HasPrecision(18, 2);
+                entity.Property(r => r.FechaEntrada).IsRequired();
+                entity.Property(r => r.FechaSalida).IsRequired();
+                entity.Property(r => r.UsuarioCreacionId).IsRequired();
+
+                entity.HasOne(r => r.Cliente)
+                .WithMany()
+                .HasForeignKey(r => r.ClienteId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne(r => r.Habitacion)
+                    .WithMany()
+                    .HasForeignKey(r => r.HabitacionId)
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne<EstadoReserva>()
+                    .WithMany()
+                    .HasForeignKey(r => r.EstadoReservaId)
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne<ApplicationUser>()
+                .WithMany()
+                .HasForeignKey(c => c.UsuarioCreacionId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne<ApplicationUser>()
+                .WithMany()
+                .HasForeignKey(c => c.UsuarioModificacionId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            });
         }
         public DbSet<Piso> Pisos { get; set; }
         public DbSet<TipoHabitacion> TiposHabitaciones { get; set; }
@@ -95,6 +129,7 @@ namespace GestionHotel.Datos.DataContext
         public DbSet<Habitacion> Habitaciones { get; set; }
         public DbSet<Cliente> Clientes { get; set; }
         public DbSet<EstadoReserva> EstadosReservas { get; set; }
+        public DbSet<Reserva> Reservas { get; set; }
 
     }
 }

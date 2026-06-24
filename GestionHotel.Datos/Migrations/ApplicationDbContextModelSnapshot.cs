@@ -111,7 +111,7 @@ namespace GestionHotel.Datos.Migrations
                     b.ToTable("AspNetUsers", (string)null);
                 });
 
-            modelBuilder.Entity("GestionHotel.Entidades.Cliente.Cliente", b =>
+            modelBuilder.Entity("GestionHotel.Entidades.Clientes.Cliente", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -300,6 +300,61 @@ namespace GestionHotel.Datos.Migrations
                     b.ToTable("EstadosReservas");
                 });
 
+            modelBuilder.Entity("GestionHotel.Entidades.Reservas.Reserva", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ClienteId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("EstadoReservaId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("FechaCreacion")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("FechaEntrada")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("FechaModificacion")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("FechaSalida")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("HabitacionId")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("Precio")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("UsuarioCreacionId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("UsuarioModificacionId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ClienteId");
+
+                    b.HasIndex("EstadoReservaId");
+
+                    b.HasIndex("HabitacionId");
+
+                    b.HasIndex("UsuarioCreacionId");
+
+                    b.HasIndex("UsuarioModificacionId");
+
+                    b.ToTable("Reservas");
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
                 {
                     b.Property<string>("Id")
@@ -433,7 +488,7 @@ namespace GestionHotel.Datos.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
-            modelBuilder.Entity("GestionHotel.Entidades.Cliente.Cliente", b =>
+            modelBuilder.Entity("GestionHotel.Entidades.Clientes.Cliente", b =>
                 {
                     b.HasOne("GestionHotel.Datos.Users.ApplicationUser", null)
                         .WithMany()
@@ -477,6 +532,42 @@ namespace GestionHotel.Datos.Migrations
                     b.Navigation("Piso");
 
                     b.Navigation("TipoHabitacion");
+                });
+
+            modelBuilder.Entity("GestionHotel.Entidades.Reservas.Reserva", b =>
+                {
+                    b.HasOne("GestionHotel.Entidades.Clientes.Cliente", "Cliente")
+                        .WithMany()
+                        .HasForeignKey("ClienteId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("GestionHotel.Entidades.Reservas.EstadoReserva", null)
+                        .WithMany()
+                        .HasForeignKey("EstadoReservaId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("GestionHotel.Entidades.Habitaciones.Habitacion", "Habitacion")
+                        .WithMany()
+                        .HasForeignKey("HabitacionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("GestionHotel.Datos.Users.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("UsuarioCreacionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("GestionHotel.Datos.Users.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("UsuarioModificacionId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Cliente");
+
+                    b.Navigation("Habitacion");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>

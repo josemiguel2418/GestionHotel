@@ -10,7 +10,7 @@
 }
 
 <a class="@estaActivo("Recepcion")" asp-controller="Recepcion" asp-action="Index"><i class="bi bi-building"></i>Recepción</a>
-<a class="@estaActivo("Reservas")" href="#"><i class="bi bi-calendar2-week"></i>Reservas</a>
+<a class="@estaActivo("Reservas")" asp-controller="Reservas" asp-action="Index"><i class="bi bi-calendar2-week"></i>Reservas</a>
 <a class="@estaActivo("Clientes")" asp-controller="Clientes" asp-action="Index"><i class="bi bi-people-fill"></i>Clientes</a>
 @if (User.IsInRole(Roles.Administrador))
 {

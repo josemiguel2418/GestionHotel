@@ -1,0 +1,54 @@
+﻿@model List<ReservasDetalleViewModel>
+@{
+    ViewData["Title"] = "Indice de reservas";
+}
+<h1 class="titulo-tarjeta">Reservas</h1>
+<div class="border shadow p-3 mb-5">
+    @if (Model.Count > 0)
+    {
+        <div class="table-responsive">
+        
+            <table class="table table-striped shadow-sm p-3 mb-4 border">
+                <thead>
+                    <tr>
+                        <th scope="col">Nombre</th>
+                        <th scope="col">Identificación</th>
+                        <th scope="col">Número de Habitación</th>
+                        <th scope="col">Fecha de Entrada</th>
+                        <th scope="col">Fecha de Salida</th>
+                        <th scope="col">Administración</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var reserva in Model)
+                    {
+                        <tr>
+                            <td>@reserva.NombreCompleto</td>
+                            <td>@reserva.Identificacion</td>
+                            <td>@reserva.NumeroHabitacion</td>
+                            <td>@reserva.FechaEntrada</td>
+                            <td>@reserva.FechaSalida</td>
+                            <td>
+                                <div class="dropdown">
+                                    <button class="btn btn-primary btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                        Acciones
+                                    </button>
+                                    <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item" asp-action="RegistrarSalida" asp-route-id="@reserva.ReservaId"><i class="bi bi-calendar-check me-2"></i>Registrar salida</a></li>
+                                        <li><a class="dropdown-item" asp-action="Editar" asp-route-id="@reserva.ReservaId"><i class="bi bi-pencil me-2"></i>Editar</a></li>
+                                    </ul>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <h4>No hay reservas activas</h4>
+        
+    }
+</div>

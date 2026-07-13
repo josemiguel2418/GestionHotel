@@ -24,6 +24,20 @@ namespace GestionHotel.Negocio.Servicios
             _habitacionRepository = habitacionRepository;
             _context = context;
         }
+        public async Task<List<ReservaDetalleDTO>> ObtenerAsync()
+        {
+           
+            var reservas = await _reservaRepository.ObtenerAsync();
+            return reservas.Select(r => new ReservaDetalleDTO
+            {
+                Identificacion = r.Cliente!.Identificacion,
+                NombreCompleto = $"{r.Cliente!.Nombre} {r.Cliente!.Apellido}",
+                FechaEntrada = TimeZoneInfo.ConvertTimeFromUtc(r.FechaEntrada, _zonaHotel),
+                FechaSalida = TimeZoneInfo.ConvertTimeFromUtc(r.FechaSalida,_zonaHotel),
+                NumeroHabitacion = r.Habitacion!.NumeroHabitacion,
+                ReservaId = r.Id
+            }).ToList();
+        }
         public async Task CrearAsync(ReservaCreacionDTO modeloCreacionDTO, string usuarioCreacionId)
         {
             using var transaction = await _context.Database.BeginTransactionAsync();

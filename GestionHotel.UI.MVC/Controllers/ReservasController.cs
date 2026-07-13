@@ -17,9 +17,19 @@ namespace GestionHotel.UI.MVC.Controllers
             _habitacionService = habitacionService;
         }
         [HttpGet]
-        public IActionResult Index()
+        public async Task<IActionResult> Index()
         {
-            return View();
+            var reservasDetalleDTO = await _reservaService.ObtenerAsync();
+            var modelo = reservasDetalleDTO.Select(r => new ReservasDetalleViewModel
+            {
+                Identificacion = r.Identificacion,
+                NombreCompleto = r.NombreCompleto,
+                FechaEntrada = r.FechaEntrada,
+                FechaSalida = r.FechaSalida,
+                NumeroHabitacion = r.NumeroHabitacion,
+                ReservaId = r.ReservaId,
+            }).ToList();
+            return View(modelo);
         }
         public async Task<IActionResult> Crear(int habitacionId)
         {

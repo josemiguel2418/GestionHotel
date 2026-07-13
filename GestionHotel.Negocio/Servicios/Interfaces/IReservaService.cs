@@ -5,5 +5,6 @@ namespace GestionHotel.Negocio.Servicios.Interfaces
     public interface IReservaService
     {
         Task CrearAsync(ReservaCreacionDTO modeloCreacionDTO, string usuarioCreacionId);
+        Task<List<ReservaDetalleDTO>> ObtenerAsync();
     }
 }

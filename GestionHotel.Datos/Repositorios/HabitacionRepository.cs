@@ -27,6 +27,24 @@ namespace GestionHotel.Datos.Repositorios
         {
             return await _context.Habitaciones.FirstOrDefaultAsync(h => h.Id == id);
         }
+        public async Task<Habitacion?> ObtenerDetallePorId(int id)
+        {
+            return await _context.
+                Habitaciones.Where(h => h.Id == id).
+                Include(h => h.Piso).
+                Include(h => h.TipoHabitacion)
+                .FirstOrDefaultAsync();
+        }
+
+        public async Task<decimal> ObtenerPrecioAsync(int id)
+        {
+            return await _context.
+                Habitaciones.Where(h => h.Id == id)
+                .Include(h => h.TipoHabitacion)
+                .Select(th => th.TipoHabitacion.Precio)
+                .FirstOrDefaultAsync();
+        }
+
         public async Task InsertarAsync(Habitacion habitacion)
         {
             _context.Habitaciones.Add(habitacion);
@@ -64,6 +82,24 @@ namespace GestionHotel.Datos.Repositorios
         public async Task<bool> ExisteNumeroHabitacionAsync(int id,int numeroHabitacion)
         {
             return await _context.Habitaciones.AnyAsync(h => h.Id != id && h.NumeroHabitacion == numeroHabitacion);
+        }
+
+        public async Task<bool> ExisteHabitacionPorIdAsync(int habitacionId)
+        {
+            return await _context.Habitaciones.AnyAsync(h => h.Id == habitacionId);
+
+        }
+
+        public async Task<int> ObtenerEstadoHabitacionId(int id)
+        {
+            return await _context.Habitaciones.Where(h=>h.Id==id).Select(h=>h.EstadoHabitacionId).FirstOrDefaultAsync();
+        }
+
+        public async Task CambiarEstadoHabitacionAsync(int habitacionId,int estadoHabitacionId)
+        {
+            var habitacion = await _context.Habitaciones.FirstAsync(h => h.Id == habitacionId);
+            habitacion.EstadoHabitacionId = estadoHabitacionId;
+            await _context.SaveChangesAsync();
         }
     }
 }

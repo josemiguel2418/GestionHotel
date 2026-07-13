@@ -1,6 +1,9 @@
-﻿namespace GestionHotel.Datos.Repositorios.Interfaces
+﻿using GestionHotel.Entidades.Reservas;
+
+namespace GestionHotel.Datos.Repositorios.Interfaces
 {
     public interface IReservaRepository
     {
+        Task InsertarAsync(Reserva reserva);
     }
 }

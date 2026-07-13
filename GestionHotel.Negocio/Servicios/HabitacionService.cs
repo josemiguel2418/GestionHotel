@@ -49,6 +49,23 @@ namespace GestionHotel.Negocio.Servicios
                 TipoHabitacionId = habitacionBD.TipoHabitacionId
             };
         }
+
+        public async Task<HabitacionReservaDTO> ObtenerDetallePorId(int id)
+        {
+            var habitacionBD = await _habitacionRepository.ObtenerDetallePorId(id);
+            if (habitacionBD is null)
+            {
+                throw new EntityNotFoundException($"No existe una habitación con Id {id}");
+            }
+            return new HabitacionReservaDTO
+            {
+                NumeroHabitacion = habitacionBD.NumeroHabitacion,
+                Descripcion = habitacionBD.TipoHabitacion.Descripcion,
+                TipoHabitacion = habitacionBD.TipoHabitacion.Nombre,
+                Precio = habitacionBD.TipoHabitacion.Precio,
+                Piso = habitacionBD.Piso.Numero
+            };
+        }
         
         public async Task InsertarAsync(HabitacionCreacionDTO modeloCreacionDTO)
         {

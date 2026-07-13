@@ -1,0 +1,83 @@
+﻿@model ReservaCreacionViewModel
+@{
+    ViewData["Title"] = "Crear reserva";
+}
+
+<h1 class="titulo-tarjeta">Crear Reserva</h1>
+<div class="border shadow p-3 mb-5">
+    <div class="border shadow-sm p-3 mb-3">
+        <h5 class="text-primary">Habitación</h5>
+        <div class="row">
+            <p class="col-6"><span class="fw-bold">Número:</span> @Model.NumeroHabitacion</p>
+            <p class="col-6"><span class="fw-bold">Tipo:</span> @Model.TipoHabitacion</p>
+            <p class="col-6"><span class="fw-bold">Descripción:</span> @Model.DescripcionHabitacion</p>
+            <p class="col-6"><span class="fw-bold">Piso:</span> @Model.Piso</p>
+        </div>
+    </div>
+    <form class="pt-2 pb-4 border shadow-sm" asp-action="Crear">
+
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <input type="hidden" asp-for="HabitacionId" />
+        <input type="hidden" asp-for="NumeroHabitacion" />
+        <input type="hidden" asp-for="TipoHabitacion" />
+        <input type="hidden" asp-for="DescripcionHabitacion" />
+        <input type="hidden" asp-for="Piso" />
+        <div class="row p-3">
+            <div class="col-12 col-lg-6 pb-1 mb-lg-0">
+
+                <h5 class="text-primary">Cliente</h5>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-success w-50" id="btn-buscar" type="button">Buscar</button>
+                    <button class="btn btn-info w-50" type="button" id="btn-crear">Crear</button>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="IdentificacionCliente" class="form-label"></label>
+                    <input asp-for="IdentificacionCliente" class="form-control">
+                    <span asp-validation-for="IdentificacionCliente" id="identificacionClienteError" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="NombreCliente" class="form-label"></label>
+                    <input asp-for="NombreCliente" class="form-control" readonly>
+                    <span asp-validation-for="NombreCliente" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="ApellidoCliente" class="form-label"></label>
+                    <input asp-for="ApellidoCliente" class="form-control" readonly>
+                    <span asp-validation-for="ApellidoCliente" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="col-12 col-lg-6 pt-0 pt-lg-3">
+
+                <h5 class="text-primary">Alquiler</h5>
+                <div class="mb-3">
+                    <label asp-for="FechaEntrada" class="form-label"></label>
+                    <input asp-for="FechaEntrada" class="form-control" readonly>
+                    <span asp-validation-for="FechaEntrada" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="FechaSalida" class="form-label"></label>
+                    <input asp-for="FechaSalida" class="form-control">
+                    <span asp-validation-for="FechaSalida" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="PrecioReserva" class="form-label"></label>
+                    <input asp-for="PrecioReserva" class="form-control" readonly>
+                    <span asp-validation-for="PrecioReserva" class="text-danger"></span>
+                </div>
+                <button type="submit" class="btn btn-primary w-50">Registrar</button>
+            </div>
+        </div>
+      
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        const obtenerClienteUrl = '@Url.Action("ObtenerPorIdentificacion", "Clientes")';
+    </script>
+
+    <script src="~/js/obtener-datos-clientes.js"></script>
+    <script src="~/js/cambiar-precio-reserva.js"></script>
+    <script src="~/js/habilitar-campos-cliente.js"></script>
+}

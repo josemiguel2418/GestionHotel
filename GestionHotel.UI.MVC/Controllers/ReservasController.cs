@@ -1,0 +1,83 @@
+﻿using GestionHotel.Compartidos.Exceptions;
+using GestionHotel.Negocio.Dtos;
+using GestionHotel.Negocio.Servicios.Interfaces;
+using GestionHotel.UI.MVC.Models;
+using Microsoft.AspNetCore.Mvc;
+using System.Security.Claims;
+
+namespace GestionHotel.UI.MVC.Controllers
+{
+    public class ReservasController : Controller
+    {
+        private readonly IReservaService _reservaService;
+        private readonly IHabitacionService _habitacionService;
+        public ReservasController(IReservaService reservaService, IHabitacionService habitacionService)
+        {
+            _reservaService = reservaService;
+            _habitacionService = habitacionService;
+        }
+        [HttpGet]
+        public IActionResult Index()
+        {
+            return View();
+        }
+        public async Task<IActionResult> Crear(int habitacionId)
+        {
+            var habitacion = await _habitacionService.ObtenerDetallePorId(habitacionId);
+            var modelo = new ReservaCreacionViewModel
+            {
+                HabitacionId = habitacionId,
+                NumeroHabitacion = habitacion.NumeroHabitacion,
+                TipoHabitacion = habitacion.TipoHabitacion,
+                DescripcionHabitacion = habitacion.Descripcion,
+                Piso = habitacion.Piso,
+                PrecioReserva = habitacion.Precio
+            };
+            return View(modelo);
+        }
+        [HttpPost]
+        public async Task<IActionResult> Crear(ReservaCreacionViewModel modelo)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(modelo);
+            }
+            try
+            {
+                var usuarioAutenticadoId = User.FindFirstValue(ClaimTypes.NameIdentifier)!;
+                var reservaDTO = new ReservaCreacionDTO
+                {
+                    HabitacionId = modelo.HabitacionId,
+                    NombreCliente = modelo.NombreCliente,
+                    ApellidoCliente = modelo.ApellidoCliente,
+                    IdentificacionCliente = modelo.IdentificacionCliente,
+                    FechaEntrada = modelo.FechaEntrada,
+                    FechaSalida = modelo.FechaSalida
+                };
+                await _reservaService.CrearAsync(reservaDTO, usuarioAutenticadoId);
+                return RedirectToAction("Index", "Recepcion");
+            }
+            catch (EntityNotFoundException ex)
+            {
+                return RedirectToAction("RecursoNoEncontrado", "Error", new { Mensaje = ex.Message });
+            }
+            catch (ArgumentException ex)
+            {
+                ModelState.AddModelError(string.Empty, ex.Message);
+                return View(modelo);
+            }
+            catch (InvalidOperationException ex)
+            {
+                ModelState.AddModelError(string.Empty, ex.Message);
+                return View(modelo);
+            }
+            catch (Exception)
+            {
+                ModelState.AddModelError(
+                    string.Empty,
+                    "Ha ocurrido un error inesperado.");
+                return View(modelo);
+            }
+        }
+    }
+}

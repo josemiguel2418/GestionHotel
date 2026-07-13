@@ -1,6 +1,5 @@
 ﻿using GestionHotel.Compartidos.Exceptions;
 using GestionHotel.Negocio.Dtos;
-using GestionHotel.Negocio.Servicios;
 using GestionHotel.Negocio.Servicios.Interfaces;
 using GestionHotel.UI.MVC.Models;
 using Microsoft.AspNetCore.Mvc;
@@ -27,6 +26,31 @@ namespace GestionHotel.UI.MVC.Controllers
             }).ToList();
             return View(modelo);
         }
+
+        [HttpGet]
+        public async Task<ActionResult<ClienteDTO>> ObtenerPorIdentificacion(string identificacion)
+        {
+
+            if (string.IsNullOrWhiteSpace(identificacion))
+            {
+                return BadRequest("El campo Identificación es requerido.");
+            }
+
+            try
+            {
+                var clienteDTO = await _clienteService.ObtenerPorIdentificacionAsync(identificacion);
+                return Ok(clienteDTO);
+            }catch(EntityNotFoundException ex)
+            {
+                return NotFound(ex.Message);
+            }
+            catch (Exception)
+            {
+                return StatusCode(500, "Ha ocurrido un error interno.");
+            }
+
+        }
+
         [HttpGet]
         public IActionResult Crear()
         {

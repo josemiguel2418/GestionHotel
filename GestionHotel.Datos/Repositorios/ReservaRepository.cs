@@ -1,5 +1,6 @@
 ﻿using GestionHotel.Datos.DataContext;
 using GestionHotel.Datos.Repositorios.Interfaces;
+using GestionHotel.Entidades.Reservas;
 
 namespace GestionHotel.Datos.Repositorios
 {
@@ -10,6 +11,12 @@ namespace GestionHotel.Datos.Repositorios
         public ReservaRepository(ApplicationDbContext context)
         {
             _context = context;
+        }
+
+        public async Task InsertarAsync(Reserva reserva)
+        {
+            _context.Reservas.Add(reserva);
+            await _context.SaveChangesAsync();
         }
 
     }

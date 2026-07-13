@@ -21,6 +21,10 @@ namespace GestionHotel.Datos.Repositorios
         {
             return await _context.Clientes.FirstOrDefaultAsync(c => c.Id == id);
         }
+        public async Task<Cliente?> ObtenerPorIdentificacionAsync(string identificacion)
+        {
+            return await _context.Clientes.FirstOrDefaultAsync(c => c.Identificacion == identificacion);
+        }
         public async Task InsertarAsync(Cliente cliente)
         {
             _context.Clientes.Add(cliente);

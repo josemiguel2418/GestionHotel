@@ -40,6 +40,23 @@ namespace GestionHotel.Negocio.Servicios
                 Identificacion = clienteBD.Identificacion
             };
         }
+
+        public async Task<ClienteDTO> ObtenerPorIdentificacionAsync(string identificacion)
+        {
+            var clienteBD = await _clienteRepository.ObtenerPorIdentificacionAsync(identificacion);
+            if (clienteBD is null)
+            {
+                throw new EntityNotFoundException($"No existe un cliente con identificación {identificacion}");
+
+            }
+            return new ClienteDTO
+            {
+                Id = clienteBD.Id,
+                Nombre = clienteBD.Nombre,
+                Apellido = clienteBD.Apellido,
+                Identificacion = clienteBD.Identificacion
+            };
+        }
         public async Task InsertarAsync(ClienteCreacionDTO modeloCreacionDTO,string usuarioCreacionId)
         {
             if(await _clienteRepository.ExistePorIdentificacionAsync(modeloCreacionDTO.Identificacion))

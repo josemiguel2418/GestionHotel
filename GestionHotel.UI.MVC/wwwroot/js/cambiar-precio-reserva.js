@@ -1,7 +1,17 @@
 ﻿const $fechaEntrada = document.getElementById("FechaEntrada");
 const $fechaSalida = document.getElementById("FechaSalida");
 const $precio = document.getElementById("PrecioReserva");
-const precioBase = $precio.value;
+
+const fechaEntradaDateInicial = new Date($fechaEntrada.value.replaceAll("-", "/"));
+const fechaSalidaDateInicial = new Date($fechaSalida.value.replaceAll("-", "/"));
+
+fechaEntradaDateInicial.setHours(0, 0, 0, 0);
+fechaSalidaDateInicial.setHours(0, 0, 0, 0);
+
+const diferenciaMilisegundosInicial = fechaSalidaDateInicial - fechaEntradaDateInicial;
+const diferenciaDiasIniciales = diferenciaMilisegundosInicial / (1000 * 60 * 60 * 24);
+
+const precioBase = $precio.value /diferenciaDiasIniciales;
 
 function cambiarPrecioReserva() {
     const fechaEntradaDate = new Date($fechaEntrada.value.replaceAll("-", "/"));

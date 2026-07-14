@@ -1,6 +1,7 @@
 ﻿using GestionHotel.Compartidos.Enums;
 using GestionHotel.Datos.DataContext;
 using GestionHotel.Datos.Repositorios.Interfaces;
+using GestionHotel.Entidades.Clientes;
 using GestionHotel.Entidades.Reservas;
 using Microsoft.EntityFrameworkCore;
 
@@ -21,17 +22,60 @@ namespace GestionHotel.Datos.Repositorios
                 Reservas.
                 Include(r => r.Habitacion).
                 Include(r => r.Cliente).
-                OrderBy(r=>r.FechaSalida).
-                Where(r=>r.EstadoReservaId == (int)EstadoReservaEnum.EnCurso).
+                OrderBy(r => r.FechaSalida).
+                Where(r => r.EstadoReservaId == (int)EstadoReservaEnum.EnCurso).
                 ToListAsync();
-                
+
         }
 
+        public async Task<Reserva?> ObtenerPorIdAsync(int id)
+        {
+            return await _context.
+                Reservas.
+                Where(r => r.Id == id).
+                Include(r => r.Cliente).
+                Include(r => r.Habitacion).
+                Include(r => r.Habitacion!.TipoHabitacion).
+                Include(r => r.Habitacion!.Piso).
+                FirstOrDefaultAsync();
+
+        }
+        public async Task<DateTime> ObtenerFechaEntradaAsync(int id)
+        {
+            return await _context.
+                Reservas.
+                Where(r=>r.Id==id).
+                Select(r=>r.FechaEntrada)
+                .FirstOrDefaultAsync();
+        }
+
+        public async Task<Decimal> ObtenerPrecioHabitacionAsync(int id)
+        {
+            return await _context.
+                Reservas.
+                Where(r => r.Id == id).
+                Select(r => r.Habitacion!.TipoHabitacion.Precio)
+                .FirstOrDefaultAsync();
+                
+        }
         public async Task InsertarAsync(Reserva reserva)
         {
             _context.Reservas.Add(reserva);
             await _context.SaveChangesAsync();
         }
-
+        public async Task<bool> EditarAsync(Reserva reserva)
+        {
+            var reservaDB = await _context.Reservas.FirstOrDefaultAsync(r => r.Id == reserva.Id);
+            if (reservaDB is null)
+            {
+                return false;
+            }
+            reservaDB.FechaSalida = reserva.FechaSalida;
+            reservaDB.UsuarioModificacionId = reserva.UsuarioModificacionId;
+            reservaDB.FechaModificacion = reserva.FechaModificacion;
+            reservaDB.Precio = reserva.Precio;
+            await _context.SaveChangesAsync();
+            return true;
+        }
     }
 }

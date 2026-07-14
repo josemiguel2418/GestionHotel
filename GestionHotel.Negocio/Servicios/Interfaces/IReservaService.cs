@@ -6,5 +6,7 @@ namespace GestionHotel.Negocio.Servicios.Interfaces
     {
         Task CrearAsync(ReservaCreacionDTO modeloCreacionDTO, string usuarioCreacionId);
         Task<List<ReservaDetalleDTO>> ObtenerAsync();
+        Task<ReservaDTO> ObtenerPorIdAsync(int id);
+        Task EditarAsync(ReservaEdicionDTO modeloEdicionDTO, string usuarioEdicionId);
     }
 }

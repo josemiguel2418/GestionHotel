@@ -89,5 +89,67 @@ namespace GestionHotel.UI.MVC.Controllers
                 return View(modelo);
             }
         }
+        [HttpGet]
+        public async Task<IActionResult> Editar(int id)
+        {
+            try
+            {
+                var reservaDTO = await _reservaService.ObtenerPorIdAsync(id);
+                var modelo = new ReservaEdicionViewModel
+                {
+                    NombreCliente = reservaDTO.NombreCliente,
+                    ApellidoCliente = reservaDTO.ApellidoCliente,
+                    IdentificacionCliente = reservaDTO.IdentificacionCliente,
+                    NumeroHabitacion = reservaDTO.NumeroHabitacion,
+                    DescripcionHabitacion = reservaDTO.DescripcionHabitacion,
+                    NumeroPiso = reservaDTO.NumeroPiso,
+                    TipoHabitacion = reservaDTO.TipoHabitacion,
+                    FechaEntrada = reservaDTO.FechaEntrada,
+                    FechaSalida = reservaDTO.FechaSalida,
+                    PrecioReserva = reservaDTO.PrecioReserva,
+                    ReservaId = reservaDTO.ReservaId,
+                };
+                return View(modelo);
+            }
+            catch (EntityNotFoundException ex)
+            {
+                return RedirectToAction("RecursoNoEncontrado", "Error", new { Mensaje = ex.Message });
+            }
+            catch (Exception)
+            {
+                return RedirectToAction("ErrorGeneral", "Error");
+            }
+        }
+        [HttpPost]
+        public async Task<IActionResult> Editar(ReservaEdicionViewModel modelo)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(modelo);
+            }
+            try
+            {
+                var usuarioAutenticadoId = User.FindFirstValue(ClaimTypes.NameIdentifier)!;
+                var reservaDTO = new ReservaEdicionDTO { Id = modelo.ReservaId, FechaSalida = modelo.FechaSalida };
+                await _reservaService.EditarAsync(reservaDTO, usuarioAutenticadoId);
+                return RedirectToAction("Index");
+            }
+            catch (EntityNotFoundException ex)
+            {
+                return RedirectToAction("RecursoNoEncontrado", "Error", new { Mensaje = ex.Message });
+            }
+            catch (ArgumentException ex)
+            {
+                ModelState.AddModelError(string.Empty, ex.Message);
+                return View(modelo);
+            }
+            catch (Exception)
+            {
+                ModelState.AddModelError(
+                    string.Empty,
+                    "Ha ocurrido un error inesperado.");
+                return View(modelo);
+            }
+        }
     }
 }

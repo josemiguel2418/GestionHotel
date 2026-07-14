@@ -38,6 +38,28 @@ namespace GestionHotel.Negocio.Servicios
                 ReservaId = r.Id
             }).ToList();
         }
+        public async Task<ReservaDTO> ObtenerPorIdAsync(int id)
+        {
+            var reservaBD = await _reservaRepository.ObtenerPorIdAsync(id);
+            if(reservaBD is null)
+            {
+                throw new EntityNotFoundException($"No existe una reserva con Id {id}");
+            }
+            return new ReservaDTO
+            {
+                NombreCliente = reservaBD.Cliente!.Nombre,
+                ApellidoCliente = reservaBD.Cliente!.Apellido,
+                IdentificacionCliente = reservaBD.Cliente.Identificacion,
+                NumeroHabitacion = reservaBD.Habitacion!.NumeroHabitacion,
+                DescripcionHabitacion = reservaBD.Habitacion.TipoHabitacion.Descripcion,
+                TipoHabitacion = reservaBD.Habitacion.TipoHabitacion.Nombre,
+                NumeroPiso = reservaBD.Habitacion.Piso.Numero,
+                PrecioReserva = reservaBD.Precio,
+                ReservaId = reservaBD.Id,
+                FechaEntrada = TimeZoneInfo.ConvertTimeFromUtc(reservaBD.FechaEntrada, _zonaHotel),
+                FechaSalida = TimeZoneInfo.ConvertTimeFromUtc(reservaBD.FechaSalida, _zonaHotel)
+            };
+        }
         public async Task CrearAsync(ReservaCreacionDTO modeloCreacionDTO, string usuarioCreacionId)
         {
             using var transaction = await _context.Database.BeginTransactionAsync();
@@ -122,6 +144,39 @@ namespace GestionHotel.Negocio.Servicios
             {
                 await transaction.RollbackAsync();
                 throw;
+            }
+        }
+        public async Task EditarAsync(ReservaEdicionDTO modeloEdicionDTO,string usuarioEdicionId)
+        {
+            if(modeloEdicionDTO.FechaSalida.Date < DateTime.Today)
+            {
+                throw new ArgumentException("La fecha de salida debe ser mayor o igual al día de hoy.");
+            }
+            var fechaEntrada = await _reservaRepository.ObtenerFechaEntradaAsync(modeloEdicionDTO.Id);
+            if(fechaEntrada == DateTime.MinValue)
+            {
+                throw new EntityNotFoundException($"No se encontró la reserva con Id {modeloEdicionDTO.Id} para editar.");
+
+            }
+            var precioHabitacion = await _reservaRepository.ObtenerPrecioHabitacionAsync(modeloEdicionDTO.Id);
+            int dias = (modeloEdicionDTO.FechaSalida.Date - fechaEntrada.Date).Days;
+
+            modeloEdicionDTO.FechaSalida = modeloEdicionDTO.FechaSalida.Date.AddHours(12);
+            modeloEdicionDTO.FechaSalida = TimeZoneInfo.ConvertTimeToUtc(modeloEdicionDTO.FechaSalida, _zonaHotel);
+
+
+            var reserva = new Reserva
+            {
+                Id = modeloEdicionDTO.Id,
+                FechaSalida = modeloEdicionDTO.FechaSalida,
+                UsuarioModificacionId = usuarioEdicionId,
+                FechaModificacion = DateTime.UtcNow,
+                Precio = precioHabitacion * dias
+            };
+            var resultado = await _reservaRepository.EditarAsync(reserva);
+            if (!resultado)
+            {
+                throw new EntityNotFoundException($"No se encontró la reserva con Id {modeloEdicionDTO.Id} para editar.");
             }
         }
     }

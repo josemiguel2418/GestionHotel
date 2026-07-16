@@ -27,5 +27,6 @@ namespace GestionHotel.UI.MVC.Models
         public DateTime FechaSalida { get; set; }
         [Display(Name = "Precio")]
         public decimal PrecioReserva { get; set; }
+
     }
 }

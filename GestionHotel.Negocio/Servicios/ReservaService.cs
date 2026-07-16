@@ -179,5 +179,26 @@ namespace GestionHotel.Negocio.Servicios
                 throw new EntityNotFoundException($"No se encontró la reserva con Id {modeloEdicionDTO.Id} para editar.");
             }
         }
+        public async Task RegistrarSalida(ReservaRegistroSalidaDTO modeloRegistroSalidaDTO,string usuarioModificacionId)
+        {
+            
+
+            var reserva = new Reserva
+            {
+                Id=modeloRegistroSalidaDTO.Id,
+                EstadoReservaId = (int)EstadoReservaEnum.Finalizada,
+                UsuarioModificacionId = usuarioModificacionId,
+                FechaModificacion = DateTime.UtcNow
+            };
+            var resultado = await _reservaRepository.RegistrarSalidaAsync(reserva);
+            if (!resultado)
+            {
+                throw new EntityNotFoundException($"No se encontró la reserva con Id {modeloRegistroSalidaDTO.Id} para registrar la salida.");
+            }
+        }
+        public async Task<Dictionary<int, int>> ObtenerIdsHabitacionYReservaAsync()
+        {
+            return await _reservaRepository.ObtenerIdsHabitacionYReservaAsync();
+        }
     }
 }

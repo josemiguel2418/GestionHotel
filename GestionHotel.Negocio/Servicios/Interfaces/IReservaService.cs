@@ -8,5 +8,7 @@ namespace GestionHotel.Negocio.Servicios.Interfaces
         Task<List<ReservaDetalleDTO>> ObtenerAsync();
         Task<ReservaDTO> ObtenerPorIdAsync(int id);
         Task EditarAsync(ReservaEdicionDTO modeloEdicionDTO, string usuarioEdicionId);
+        Task RegistrarSalida(ReservaRegistroSalidaDTO modeloRegistroSalidaDTO, string usuarioModificacionId);
+        Task<Dictionary<int, int>> ObtenerIdsHabitacionYReservaAsync();
     }
 }

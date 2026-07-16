@@ -10,6 +10,7 @@ namespace GestionHotel.Datos.Repositorios.Interfaces
         Task<bool> EditarAsync(Reserva reserva);
         Task<DateTime> ObtenerFechaEntradaAsync(int id);
         Task<Decimal> ObtenerPrecioHabitacionAsync(int id);
-
+        Task<bool> RegistrarSalidaAsync(Reserva reserva);
+        Task<Dictionary<int, int>> ObtenerIdsHabitacionYReservaAsync();
     }
 }

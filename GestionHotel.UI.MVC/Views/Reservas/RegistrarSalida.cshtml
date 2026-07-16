@@ -1,0 +1,49 @@
+﻿@model ReservaRegistroSalidaViewModel
+@{
+    ViewData["Title"] = "Registrar salida";
+}
+<h1 class="titulo-tarjeta">Registrar salida</h1>
+
+<div class="border shadow p-3 mb-5">
+    <div class="border shadow-sm p-3 mb-3">
+        <h5 class="text-primary">Detalles</h5>
+        <div class="row">
+            <p class="col-6 col-lg-3"><span class="fw-bold">Número de habitación:</span> @Model.NumeroHabitacion</p>
+            <p class="col-6 col-lg-3"><span class="fw-bold">Tipo de habitación:</span> @Model.TipoHabitacion</p>
+            <p class="col-6 col-lg-3"><span class="fw-bold">Descripción:</span> @Model.DescripcionHabitacion</p>
+            <p class="col-6 col-lg-3"><span class="fw-bold">Piso:</span> @Model.NumeroPiso</p>
+            <p class="col-6 col-lg-3"><span class="fw-bold">Cliente:</span> @Model.NombreCliente @Model.ApellidoCliente</p>
+            <p class="col-6 col-lg-3"><span class="fw-bold">Identificación:</span> @Model.IdentificacionCliente</p>
+            <p class="col-6 col-lg-3"><span class="fw-bold">Fecha de entrada:</span> @Model.FechaEntrada</p>
+            <p class="col-6 col-lg-3"><span class="fw-bold">Fecha de salida:</span> @Model.FechaSalida</p>
+        </div>
+    </div>
+    <form class="p-3 border shadow-sm" asp-action="RegistrarSalida">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <input type="hidden" asp-for="NombreCliente"/>
+        <input type="hidden" asp-for="ApellidoCliente"/>
+        <input type="hidden" asp-for="NumeroHabitacion" />
+        <input type="hidden" asp-for="TipoHabitacion" />
+        <input type="hidden" asp-for="DescripcionHabitacion" />
+        <input type="hidden" asp-for="NumeroPiso" />
+        <input type="hidden" asp-for="IdentificacionCliente" />
+        <input type="hidden" asp-for="FechaEntrada" />
+        <input type="hidden" asp-for="FechaSalida" />
+        <input type="hidden" asp-for="ReservaId" />
+        <input type="hidden" asp-for="UrlRetorno" />
+        <div class="mb-3 precio-reserva">
+            <label asp-for="PrecioReserva" class="form-label"></label>
+            <input asp-for="PrecioReserva" class="form-control" readonly>
+            <span asp-validation-for="PrecioReserva" class="text-danger"></span>
+        </div>
+        <button class="btn btn-primary">Confirmar</button>
+        @if (!string.IsNullOrWhiteSpace(Model.UrlRetorno) && Url.IsLocalUrl(Model.UrlRetorno))
+        {
+            <a class="btn btn-secondary" href="@Model.UrlRetorno">Cancelar</a>
+        }
+        else
+        {
+            <a class="btn btn-secondary" asp-action="Index">Cancelar</a>
+        }
+    </form>
+</div>

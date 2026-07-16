@@ -151,5 +151,73 @@ namespace GestionHotel.UI.MVC.Controllers
                 return View(modelo);
             }
         }
+        [HttpGet]
+        public async Task<IActionResult> RegistrarSalida(int id, string urlRetorno)
+        {
+            try
+            {
+                var reservaDTO = await _reservaService.ObtenerPorIdAsync(id);
+                var modelo = new ReservaRegistroSalidaViewModel
+                {
+                    NombreCliente = reservaDTO.NombreCliente,
+                    ApellidoCliente = reservaDTO.ApellidoCliente,
+                    IdentificacionCliente = reservaDTO.IdentificacionCliente,
+                    NumeroHabitacion = reservaDTO.NumeroHabitacion,
+                    DescripcionHabitacion = reservaDTO.DescripcionHabitacion,
+                    NumeroPiso = reservaDTO.NumeroPiso,
+                    TipoHabitacion = reservaDTO.TipoHabitacion,
+                    FechaEntrada = reservaDTO.FechaEntrada,
+                    FechaSalida = reservaDTO.FechaSalida,
+                    PrecioReserva = reservaDTO.PrecioReserva,
+                    ReservaId = reservaDTO.ReservaId,
+                    UrlRetorno = urlRetorno
+
+                };
+                return View(modelo);
+            }
+            catch (EntityNotFoundException ex)
+            {
+                return RedirectToAction("RecursoNoEncontrado", "Error", new { Mensaje = ex.Message });
+            }
+            catch (Exception)
+            {
+                return RedirectToAction("ErrorGeneral", "Error");
+            }
+        }
+        [HttpPost]
+        public async Task<IActionResult> RegistrarSalida(ReservaRegistroSalidaViewModel modelo)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(modelo);
+            }
+            try
+            {
+                var usuarioAutenticadoId = User.FindFirstValue(ClaimTypes.NameIdentifier)!;
+                var reservaDTO = new ReservaRegistroSalidaDTO { Id = modelo.ReservaId };
+                await _reservaService.RegistrarSalida(reservaDTO, usuarioAutenticadoId);
+                if (!string.IsNullOrWhiteSpace(modelo.UrlRetorno) && Url.IsLocalUrl(modelo.UrlRetorno))
+                {
+                    return Redirect(modelo.UrlRetorno);
+                }
+                return RedirectToAction("Index");
+            }
+            catch (InvalidOperationException ex)
+            {
+                ModelState.AddModelError(string.Empty, ex.Message);
+                return View(modelo);
+            }
+            catch (EntityNotFoundException ex)
+            {
+                return RedirectToAction("RecursoNoEncontrado", "Error", new { Mensaje = ex.Message });
+            }
+            catch (Exception)
+            {
+                ModelState.AddModelError(
+                    string.Empty,
+                    "Ha ocurrido un error inesperado.");
+                return View(modelo);
+            }
+        }
     }
 }

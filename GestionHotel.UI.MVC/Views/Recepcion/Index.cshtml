@@ -1,6 +1,8 @@
-﻿@model List<HabitacionDetalleViewModel>
+﻿@using GestionHotel.Compartidos.Enums
+@model List<HabitacionDetalleViewModel>
 @{
     ViewData["Title"] = "Recepción";
+
 }
 
 <div class="d-flex flex-wrap gap-3 justify-content-center justify-content-sm-start">
@@ -8,16 +10,15 @@
     {
         <div class="@habitacion.BordesClass tarjeta-habitacion">
 
-                <div class="d-flex justify-content-around align-items-center">
-                    <div class="datos-habitacion">
-                        <p>Numero: @habitacion.NumeroHabitacion</p>
-                        <p>Piso: @habitacion.NumeroPiso</p>
-                        <p>Tipo: @habitacion.TipoHabitacion</p>
-                    </div>
-                    <i class="@habitacion.IconoClass icono"></i>
+            <div class="d-flex justify-content-around align-items-center">
+                <div class="datos-habitacion">
+                    <p>Numero: @habitacion.NumeroHabitacion</p>
+                    <p>Piso: @habitacion.NumeroPiso</p>
+                    <p>Tipo: @habitacion.TipoHabitacion</p>
                 </div>
-            <a asp-controller="@habitacion.Controlador" asp-action="@habitacion.Accion" asp-route-habitacionId="@habitacion.Id" class="@habitacion.EstadoClass d-block text-decoration-none w-100 text-center m-0 fw-bold py-2">@habitacion.EstadoHabitacion</a>
+                <i class="@habitacion.IconoClass icono"></i>
+            </div>
+            <a href="@Url.Action(habitacion.Accion,habitacion.Controlador,habitacion.ValoresRuta)" class="@habitacion.EstadoClass d-block text-decoration-none w-100 text-center m-0 fw-bold py-2">@habitacion.EstadoHabitacion</a>
         </div>
-        
     }
 </div>

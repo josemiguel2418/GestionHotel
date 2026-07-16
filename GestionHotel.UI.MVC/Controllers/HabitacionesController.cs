@@ -1,4 +1,5 @@
 ﻿using GestionHotel.Compartidos.Constants;
+using GestionHotel.Compartidos.Enums;
 using GestionHotel.Compartidos.Exceptions;
 using GestionHotel.Negocio.Dtos;
 using GestionHotel.Negocio.Servicios.Interfaces;
@@ -196,6 +197,24 @@ namespace GestionHotel.UI.MVC.Controllers
             }
         }
 
+        [HttpPost]
+        public async Task<IActionResult> MarcarDisponible(int id)
+        {
+            try
+            {
+                await _habitacionService.CambiarEstadoHabitacionAsync(id, (int)EstadoHabitacionEnum.Disponible);
+                return Ok("Acción realizada correctamente");
+            }
+            catch (EntityNotFoundException ex)
+            {
+                return NotFound(ex.Message);
+
+            }
+            catch (Exception)
+            {
+                return StatusCode(500, "Ha ocurrido un error inesperado.");
+            }
+        }
         private async Task CargarOpcionesAsync(ISeleccionHabitacionViewModel modelo)
         {
             var pisos = await _pisoService.ObtenerOpcionesAsync();

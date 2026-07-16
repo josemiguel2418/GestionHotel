@@ -3,22 +3,145 @@
 @{
     ViewData["Title"] = "Recepción";
 
-}
+} 
+<div class="row">
 
-<div class="d-flex flex-wrap gap-3 justify-content-center justify-content-sm-start">
     @foreach (var habitacion in Model)
     {
-        <div class="@habitacion.BordesClass tarjeta-habitacion">
+        <div class="col-12 col-sm-6 col-lg-4 mb-3">
+            <div class="@habitacion.BordesClass tarjeta-habitacion">
 
-            <div class="d-flex justify-content-around align-items-center">
-                <div class="datos-habitacion">
-                    <p>Numero: @habitacion.NumeroHabitacion</p>
-                    <p>Piso: @habitacion.NumeroPiso</p>
-                    <p>Tipo: @habitacion.TipoHabitacion</p>
+                <div class="d-flex justify-content-around align-items-center">
+                    <div class="datos-habitacion">
+                        <p>Numero: @habitacion.NumeroHabitacion</p>
+                        <p>Piso: @habitacion.NumeroPiso</p>
+                        <p>Tipo: @habitacion.TipoHabitacion</p>
+                    </div>
+                    <i class="@habitacion.IconoClass icono"></i>
                 </div>
-                <i class="@habitacion.IconoClass icono"></i>
+                @if (habitacion.EstadoHabitacionId == (int)EstadoHabitacionEnum.Limpieza || habitacion.EstadoHabitacionId == (int)EstadoHabitacionEnum.Mantenimiento)
+                {
+                    <a href="#" class="@habitacion.EstadoClass d-block text-decoration-none w-100 text-center m-0 fw-bold py-2 btn-marcar-disponible" data-url="@Url.Action(habitacion.Accion, habitacion.Controlador, habitacion.ValoresRuta)" data-bs-toggle="modal" data-bs-target="#confirmarModal">@habitacion.EstadoHabitacion</a>
+                }
+                else
+                {
+                    <a href="@Url.Action(habitacion.Accion, habitacion.Controlador, habitacion.ValoresRuta)" class="@habitacion.EstadoClass d-block text-decoration-none w-100 text-center m-0 fw-bold py-2">@habitacion.EstadoHabitacion</a>
+                }
             </div>
-            <a href="@Url.Action(habitacion.Accion,habitacion.Controlador,habitacion.ValoresRuta)" class="@habitacion.EstadoClass d-block text-decoration-none w-100 text-center m-0 fw-bold py-2">@habitacion.EstadoHabitacion</a>
         </div>
     }
 </div>
+
+<div class="modal fade" id="confirmarModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    Confirmación
+                </h5>
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal">
+                </button>
+            </div>
+
+            <div class="modal-body">
+                ¿Desea marcar esta habitación como disponible?
+            </div>
+
+            <div class="modal-footer">
+                <button type="button"
+                        class="btn btn-secondary"
+                        data-bs-dismiss="modal">
+                    Cancelar
+                </button>
+
+                <button type="button"
+                        class="btn btn-primary"
+                        id="btnConfirmar"
+                        >
+                    Aceptar
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="errorModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title text-danger">Error</h5>
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal">
+                </button>
+            </div>
+
+            <div class="modal-body" id="mensajeErrorModal">
+            </div>
+
+            <div class="modal-footer">
+                <button type="button"
+                        class="btn btn-secondary"
+                        data-bs-dismiss="modal">
+                    Cerrar
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        let url = '';
+
+        document.querySelectorAll('.btn-marcar-disponible')
+            .forEach(boton => {
+                boton.addEventListener('click', function () {
+                    url = this.dataset.url;
+                });
+            });
+
+        document.getElementById('btnConfirmar').addEventListener('click', async function () {
+            const response = await fetch(url,{method: 'POST'});
+
+            if (response.ok) {
+                location.reload();
+            }
+            else {
+                const mensaje = await response.text();
+
+                const $modalConfirmacion =
+                    document.getElementById('confirmarModal');
+
+                const confirmarModal =
+                    bootstrap.Modal.getOrCreateInstance($modalConfirmacion);
+
+                $modalConfirmacion.addEventListener(
+                    'hidden.bs.modal',
+                    function () {
+
+                        document.getElementById('mensajeErrorModal')
+                            .textContent = mensaje;
+
+                        const errorModal =
+                            bootstrap.Modal.getOrCreateInstance(
+                                document.getElementById('errorModal')
+                            );
+
+                        errorModal.show();
+                    },
+                    { once: true }
+                );
+
+                confirmarModal.hide();
+            }
+        });
+    </script>
+}

@@ -132,5 +132,13 @@ namespace GestionHotel.Negocio.Servicios
                 throw new EntityNotFoundException($"No se encontró la habitación con Id {id} para eliminar.");
             }
         }
+        public async Task CambiarEstadoHabitacionAsync(int habitacionId, int estadoHabitacionId)
+        {
+            if(!await _habitacionRepository.ExisteHabitacionPorIdAsync(habitacionId))
+            {
+                throw new EntityNotFoundException($"No se encontró la habitación con Id {habitacionId}.");
+            }
+            await _habitacionRepository.CambiarEstadoHabitacionAsync(habitacionId,estadoHabitacionId);
+        }
     }
 }

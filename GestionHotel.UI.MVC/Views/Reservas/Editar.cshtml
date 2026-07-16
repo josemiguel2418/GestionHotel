@@ -60,7 +60,11 @@
                     <input asp-for="PrecioReserva" class="form-control" readonly>
                     <span asp-validation-for="PrecioReserva" class="text-danger"></span>
                 </div>
-                <button type="submit" class="btn btn-primary w-50">Editar</button>
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary w-50">Editar</button>
+                    <a class="btn btn-secondary w-50" asp-action="Index">Cancelar</a>
+                </div>
+
             </div>
         </div>
       

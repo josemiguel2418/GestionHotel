@@ -1,0 +1,95 @@
+﻿@using System.Globalization
+@model List<ReporteAlquilerDiarioViewModel>
+@{
+    ViewData["Title"] = "Reportes";
+}
+<h1 class="titulo-tarjeta">Reportes</h1>
+<form asp-action="Index" method="get" class="mb-4">
+
+    <div class="row">
+
+        <div class="col-md-3">
+            <label class="form-label" for="anio">
+                Año
+            </label>
+
+            <input type="number"
+                   name="anio"
+                   value="@ViewBag.Anio"
+                   min="1900"
+                   max="9999"
+                   class="form-control" />
+        </div>
+
+
+        <div class="col-md-3">
+            <label class="form-label" for="mes">
+                Mes
+            </label>
+
+            <select name="mes"
+                    class="form-select">
+
+                @for (int i = 1; i <= 12; i++)
+                {
+                    if (i == (int)ViewBag.Mes)
+                    {
+                        <option value="@i" selected>
+                            @CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(i)
+                        </option>
+                    }
+                    else
+                    {
+                        <option value="@i">
+                            @CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(i)
+                        </option>
+                    }
+                }
+
+            </select>
+        </div>
+
+
+        <div class="col-md-3 align-self-end">
+
+            <button type="submit"
+                    class="btn btn-primary">
+                Buscar
+            </button>
+            <a asp-action="ExportarExcel"
+                   asp-route-anio="@ViewBag.Anio"
+                   asp-route-mes="@ViewBag.Mes"
+                   class="btn btn-success">
+                Exportar Excel
+            </a>
+        </div>
+
+    </div>
+
+</form>
+<table class="table table-striped shadow-sm p-3 mb-4 border">
+    <thead>
+        <tr>
+            <th scope="col">Fecha</th>
+            <th scope="col">Cantidad de alquileres</th>
+            <th scope="col">Total generado</th>
+        </tr>
+    </thead>
+    <tbody>
+        
+        @foreach (var registro in Model)
+        {
+            <tr>
+                <td>@registro.Fecha.ToString("dd/MM/yyyy")</td>
+                <td>@registro.CantidadAlquileres</td>
+                <td>@registro.TotalDinero.ToString("C", new CultureInfo("es-DO"))</td>
+            </tr>
+        }
+        <tr class="fw-bold">
+            <td>Total</td>
+            <td>@Model.Sum(x=>x.CantidadAlquileres)</td>
+            <td>@Model.Sum(x => x.TotalDinero).ToString("C", new CultureInfo("es-DO"))</td>
+        </tr>
+        
+    </tbody>
+</table>

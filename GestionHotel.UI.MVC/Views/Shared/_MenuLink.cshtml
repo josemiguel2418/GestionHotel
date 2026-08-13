@@ -29,7 +29,7 @@
         <a asp-controller="Pisos" asp-action="Index" class="submenu-item @estaActivo("Pisos")"><i class="bi bi-building-up"></i>Pisos</a>
     </div>
 
-    <a class="@estaActivo("Reportes")" href="#"><i class="bi bi-graph-up"></i>Reportes</a>
+    <a class="@estaActivo("Reportes")" asp-controller="Reportes" asp-action="Index"><i class="bi bi-graph-up"></i>Reportes</a>
     <a class="@estaActivo("Usuarios")" asp-controller="Usuarios" asp-action="Index"><i class="bi bi-person-vcard-fill"></i>Usuarios</a>   
 }
 <a class="@estaActivo("Perfiles")" asp-controller="Perfiles" asp-action="Index"><i class="bi bi-person-fill"></i>Mi Perfil</a>
